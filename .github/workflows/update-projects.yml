@@ -7,19 +7,22 @@ on:
   repository_dispatch:
     types: [projects-updated]
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   update-projects:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
 
@@ -29,6 +32,8 @@ jobs:
         run: python3 scripts/update_projects.py
 
       - name: Commit and push updated index
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet assets/projects.json; then
             echo "No changes to assets/projects.json."
@@ -38,4 +43,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/projects.json
           git commit -m "chore: update projects index"
-          git push origin main
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" push origin main
