@@ -3,6 +3,35 @@
   "topic": "showcase",
   "projects": [
     {
+      "name": "kitchen-app",
+      "title": "Kitchen App",
+      "description": "Modern Kitchen & Restaurant Management Platform (PWA, Inventory, Recipes, Prep-Lists & Docker ready)",
+      "url": "https://giosci1994.github.io/kitchen-app/",
+      "repo": "https://github.com/giosci1994/kitchen-app",
+      "image": "https://repository-images.githubusercontent.com/1297650421/8ceec646-9f2f-4ced-9f52-a6e91507e619",
+      "language": "TypeScript",
+      "license": null,
+      "categories": [
+        "Web App"
+      ],
+      "topics": [
+        "docker",
+        "docker-compose",
+        "inventory-management",
+        "kitchen-management",
+        "nextjs",
+        "postgresql",
+        "prep-list",
+        "prisma",
+        "pwa",
+        "pwa-app",
+        "pwa-apps",
+        "recipes",
+        "restaurant"
+      ],
+      "pushed_at": "2026-12-21T07:39:01Z"
+    },
+    {
       "name": "widget-spotify",
       "title": "Widget Spotify",
       "description": "🎵 Spotify remote in the Windows system tray — now playing, controls & device switch (Echo/PC/phone). Electron + Spotify Web API.",
@@ -30,7 +59,7 @@
         "widget",
         "windows"
       ],
-      "pushed_at": "2026-12-01T13:48:13Z"
+      "pushed_at": "2026-12-21T02:36:42Z"
     },
     {
       "name": "PC-MQTT-Notifier",
@@ -60,61 +89,7 @@
         "windows",
         "windows-11"
       ],
-      "pushed_at": "2026-11-24T15:10:40Z"
-    },
-    {
-      "name": "kitchen-app",
-      "title": "Kitchen App",
-      "description": "Modern Kitchen & Restaurant Management Platform (PWA, Inventory, Recipes, Prep-Lists & Docker ready)",
-      "url": "https://giosci1994.github.io/kitchen-app/",
-      "repo": "https://github.com/giosci1994/kitchen-app",
-      "image": "https://repository-images.githubusercontent.com/1297650421/8ceec646-9f2f-4ced-9f52-a6e91507e619",
-      "language": "TypeScript",
-      "license": null,
-      "categories": [
-        "Web App"
-      ],
-      "topics": [
-        "docker",
-        "docker-compose",
-        "inventory-management",
-        "kitchen-management",
-        "nextjs",
-        "postgresql",
-        "prep-list",
-        "prisma",
-        "pwa",
-        "pwa-app",
-        "pwa-apps",
-        "recipes",
-        "restaurant"
-      ],
-      "pushed_at": "2026-11-23T09:36:21Z"
-    },
-    {
-      "name": "rejuvenation-ita-patch",
-      "title": "Rejuvenation Ita Patch",
-      "description": "🇮🇹 Complete unofficial Italian translation patch for Pokémon Rejuvenation — 99.9% of the game's text",
-      "url": "https://giosci1994.github.io/rejuvenation-ita-patch/",
-      "repo": "https://github.com/giosci1994/rejuvenation-ita-patch",
-      "image": "https://repository-images.githubusercontent.com/1380358940/28de86d6-293d-49ad-a7cc-4644542f6408",
-      "language": "Python",
-      "license": "GPL-3.0",
-      "categories": [
-        "Gaming"
-      ],
-      "topics": [
-        "fan-translation",
-        "italian",
-        "localization",
-        "mkxp-z",
-        "pokemon",
-        "pokemon-essentials",
-        "rejuvenation",
-        "rpg-maker-xp",
-        "traduzione"
-      ],
-      "pushed_at": "2026-11-23T09:36:10Z"
+      "pushed_at": "2026-12-21T02:13:11Z"
     },
     {
       "name": "ingegnere-f1",
@@ -140,7 +115,7 @@
         "telemetry",
         "udp"
       ],
-      "pushed_at": "2026-11-23T09:36:00Z"
+      "pushed_at": "2026-12-21T01:59:36Z"
     },
     {
       "name": "W11-cleaner-tool",
@@ -164,7 +139,7 @@
         "windows-11",
         "wpf"
       ],
-      "pushed_at": "2026-11-23T09:35:56Z"
+      "pushed_at": "2026-12-21T01:26:29Z"
     },
     {
       "name": "feature-overrides-registry",
@@ -193,7 +168,32 @@
         "windows",
         "windows-11"
       ],
-      "pushed_at": "2026-11-23T08:55:30Z"
+      "pushed_at": "2026-12-21T01:24:38Z"
+    },
+    {
+      "name": "rejuvenation-ita-patch",
+      "title": "Rejuvenation Ita Patch",
+      "description": "🇮🇹 Complete unofficial Italian translation patch for Pokémon Rejuvenation — 99.9% of the game's text",
+      "url": "https://giosci1994.github.io/rejuvenation-ita-patch/",
+      "repo": "https://github.com/giosci1994/rejuvenation-ita-patch",
+      "image": "https://repository-images.githubusercontent.com/1380358940/28de86d6-293d-49ad-a7cc-4644542f6408",
+      "language": "Python",
+      "license": "GPL-3.0",
+      "categories": [
+        "Gaming"
+      ],
+      "topics": [
+        "fan-translation",
+        "italian",
+        "localization",
+        "mkxp-z",
+        "pokemon",
+        "pokemon-essentials",
+        "rejuvenation",
+        "rpg-maker-xp",
+        "traduzione"
+      ],
+      "pushed_at": "2026-12-21T01:24:24Z"
     }
   ]
 }
