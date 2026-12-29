@@ -3,32 +3,6 @@
   "topic": "showcase",
   "projects": [
     {
-      "name": "ingegnere-f1",
-      "title": "Ingegnere F1",
-      "description": "Home-made race engineer for EA SPORTS F1 25 (2026): reads UDP telemetry and talks to you in Italian, team-radio style, on your phone. Local, Docker. Unofficial.",
-      "url": "https://giosci1994.github.io/ingegnere-f1/",
-      "repo": "https://github.com/giosci1994/ingegnere-f1",
-      "image": "https://repository-images.githubusercontent.com/1464726162/4c450740-89e2-49e7-8fce-bab174647de7",
-      "language": "Python",
-      "license": "AGPL-3.0",
-      "categories": [
-        "Gaming"
-      ],
-      "topics": [
-        "docker",
-        "f1-25",
-        "piper-tts",
-        "ps5",
-        "pwa",
-        "python",
-        "race-engineer",
-        "sim-racing",
-        "telemetry",
-        "udp"
-      ],
-      "pushed_at": "2026-12-28T09:39:32Z"
-    },
-    {
       "name": "kitchen-app",
       "title": "Kitchen App",
       "description": "Modern Kitchen & Restaurant Management Platform (PWA, Inventory, Recipes, Prep-Lists & Docker ready)",
@@ -55,37 +29,60 @@
         "recipes",
         "restaurant"
       ],
-      "pushed_at": "2026-12-28T07:38:18Z"
+      "pushed_at": "2026-12-29T05:21:18Z"
     },
     {
-      "name": "widget-spotify",
-      "title": "Widget Spotify",
-      "description": "🎵 Spotify remote in the Windows system tray — now playing, controls & device switch (Echo/PC/phone). Electron + Spotify Web API.",
-      "url": "https://giosci1994.github.io/widget-spotify/",
-      "repo": "https://github.com/giosci1994/widget-spotify",
-      "image": "https://repository-images.githubusercontent.com/1300680096/78bd917e-7913-4a02-ba67-e72ea147ba10",
-      "language": "JavaScript",
+      "name": "feature-overrides-registry",
+      "title": "Feature Overrides Registry",
+      "description": "Enable/Disable hidden Windows Feature Management overrides to unlock experimental Native NVMe support. Includes scripts, .exe tool, rollback, and auto-release workflow.",
+      "url": "https://giosci1994.github.io/feature-overrides-registry/",
+      "repo": "https://github.com/giosci1994/feature-overrides-registry",
+      "image": "https://repository-images.githubusercontent.com/1146933999/dfa96394-6745-4f06-82b9-d1eed49847eb",
+      "language": "PowerShell",
       "license": "GPL-3.0",
       "categories": [
         "Windows"
       ],
       "topics": [
-        "desktop-app",
-        "electron",
-        "electron-app",
-        "music",
-        "now-playing",
-        "oauth-pkce",
-        "spotify",
-        "spotify-connect",
-        "spotify-web-api",
-        "system-tray",
-        "taskbar",
-        "tray-app",
-        "widget",
-        "windows"
+        "cli",
+        "csharp",
+        "dotnet",
+        "feature-management",
+        "nvme",
+        "optimization",
+        "powershell",
+        "registry",
+        "ssd",
+        "storage",
+        "system-tools",
+        "windows",
+        "windows-11"
       ],
-      "pushed_at": "2026-12-21T02:36:42Z"
+      "pushed_at": "2026-12-29T05:16:43Z"
+    },
+    {
+      "name": "W11-cleaner-tool",
+      "title": "W11 Cleaner Tool",
+      "description": "Simple cleaning and optimization tool for Windows 11: Base and Expert mode, portable exe for x64 and ARM64",
+      "url": "https://giosci1994.github.io/W11-cleaner-tool/",
+      "repo": "https://github.com/giosci1994/W11-cleaner-tool",
+      "image": "https://repository-images.githubusercontent.com/1463294236/7ae361c1-4cef-48b5-ab2e-c76e8528dd0f",
+      "language": "C#",
+      "license": "GPL-3.0",
+      "categories": [
+        "Windows"
+      ],
+      "topics": [
+        "arm64",
+        "cleaner",
+        "dotnet",
+        "gaming",
+        "optimization",
+        "windows",
+        "windows-11",
+        "wpf"
+      ],
+      "pushed_at": "2026-12-29T05:08:37Z"
     },
     {
       "name": "PC-MQTT-Notifier",
@@ -115,60 +112,63 @@
         "windows",
         "windows-11"
       ],
-      "pushed_at": "2026-12-21T02:13:11Z"
+      "pushed_at": "2026-12-29T00:39:17Z"
     },
     {
-      "name": "W11-cleaner-tool",
-      "title": "W11 Cleaner Tool",
-      "description": "Simple cleaning and optimization tool for Windows 11: Base and Expert mode, portable exe for x64 and ARM64",
-      "url": "https://giosci1994.github.io/W11-cleaner-tool/",
-      "repo": "https://github.com/giosci1994/W11-cleaner-tool",
-      "image": "https://repository-images.githubusercontent.com/1463294236/7ae361c1-4cef-48b5-ab2e-c76e8528dd0f",
-      "language": "C#",
+      "name": "ingegnere-f1",
+      "title": "Ingegnere F1",
+      "description": "Home-made race engineer for EA SPORTS F1 25 (2026): reads UDP telemetry and talks to you in Italian, team-radio style, on your phone. Local, Docker. Unofficial.",
+      "url": "https://giosci1994.github.io/ingegnere-f1/",
+      "repo": "https://github.com/giosci1994/ingegnere-f1",
+      "image": "https://repository-images.githubusercontent.com/1464726162/4c450740-89e2-49e7-8fce-bab174647de7",
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "categories": [
+        "Gaming"
+      ],
+      "topics": [
+        "docker",
+        "f1-25",
+        "piper-tts",
+        "ps5",
+        "pwa",
+        "python",
+        "race-engineer",
+        "sim-racing",
+        "telemetry",
+        "udp"
+      ],
+      "pushed_at": "2026-12-29T00:35:11Z"
+    },
+    {
+      "name": "widget-spotify",
+      "title": "Widget Spotify",
+      "description": "🎵 Spotify remote in the Windows system tray — now playing, controls & device switch (Echo/PC/phone). Electron + Spotify Web API.",
+      "url": "https://giosci1994.github.io/widget-spotify/",
+      "repo": "https://github.com/giosci1994/widget-spotify",
+      "image": "https://repository-images.githubusercontent.com/1300680096/78bd917e-7913-4a02-ba67-e72ea147ba10",
+      "language": "JavaScript",
       "license": "GPL-3.0",
       "categories": [
         "Windows"
       ],
       "topics": [
-        "arm64",
-        "cleaner",
-        "dotnet",
-        "gaming",
-        "optimization",
-        "windows",
-        "windows-11",
-        "wpf"
+        "desktop-app",
+        "electron",
+        "electron-app",
+        "music",
+        "now-playing",
+        "oauth-pkce",
+        "spotify",
+        "spotify-connect",
+        "spotify-web-api",
+        "system-tray",
+        "taskbar",
+        "tray-app",
+        "widget",
+        "windows"
       ],
-      "pushed_at": "2026-12-21T01:26:29Z"
-    },
-    {
-      "name": "feature-overrides-registry",
-      "title": "Feature Overrides Registry",
-      "description": "Enable/Disable hidden Windows Feature Management overrides to unlock experimental Native NVMe support. Includes scripts, .exe tool, rollback, and auto-release workflow.",
-      "url": "https://giosci1994.github.io/feature-overrides-registry/",
-      "repo": "https://github.com/giosci1994/feature-overrides-registry",
-      "image": "https://repository-images.githubusercontent.com/1146933999/dfa96394-6745-4f06-82b9-d1eed49847eb",
-      "language": "PowerShell",
-      "license": "GPL-3.0",
-      "categories": [
-        "Windows"
-      ],
-      "topics": [
-        "cli",
-        "csharp",
-        "dotnet",
-        "feature-management",
-        "nvme",
-        "optimization",
-        "powershell",
-        "registry",
-        "ssd",
-        "storage",
-        "system-tools",
-        "windows",
-        "windows-11"
-      ],
-      "pushed_at": "2026-12-21T01:24:38Z"
+      "pushed_at": "2026-12-29T00:08:16Z"
     },
     {
       "name": "rejuvenation-ita-patch",
