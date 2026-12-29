@@ -62,7 +62,9 @@ dev.html            homelab map, projects, GitHub numbers and a hidden terminal 
 style.css           shared dual-theme stylesheet
 assets/
   i18n.js           IT/EN translations (data-i18n keys) + shared boot logic
-  chef-board.js     the cutting-board timeline on chef.html (scroll-driven CSS 3D, flat fallback)
+  chef-3d.js        starts the 3D cutting board on chef.html (scroll, keyboard, IT/EN, dark theme) or the CSS fallback
+  chef-scene.js     generated bundle: the WebGL scene with three.js (MIT), loaded only when WebGL is available
+  chef-board.js     CSS 3D version of the board: fallback without WebGL, flat with reduced motion
   wood-board.webp   wood texture of the board
   chef-plates.js    the dish gallery (zoom view) and the behind-the-scenes clips on chef.html
   dev-lab.js        the homelab map on dev.html (scroll-driven, follows the current step on phones)

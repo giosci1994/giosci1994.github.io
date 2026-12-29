@@ -1,8 +1,9 @@
-/* Pagina Chef: il tagliere delle comande — zero build step.
+/* Pagina Chef: il tagliere delle comande in CSS — zero build step.
+   È la riserva della scena 3D: lo avvia assets/chef-3d.js senza WebGL o con il movimento ridotto.
    Senza JavaScript (o con il movimento ridotto) il tagliere è piatto e le comande si scorrono di lato.
    Con la classe .live la sezione resta ferma sullo schermo: lo scroll verticale fa avanzare il
    tagliere, visto in prospettiva, e la comanda al centro si alza verso chi guarda. */
-(function () {
+window.chefBoard = function () {
   const section = document.getElementById('journey');
   if (!section) return;
   const viewport = document.getElementById('journey-viewport');
@@ -285,4 +286,4 @@
   });
   layout();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
-})();
+};
