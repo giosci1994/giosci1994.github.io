@@ -58,7 +58,7 @@ dining, and a homelab full of containers and home-automation projects.
 ```
 index.html          split-screen chooser: two souls, two pages
 chef.html           the kitchen journey: a 3D cutting board of order tickets (warm paper/amber theme, serif)
-dev.html            homelab map, projects, GitHub numbers and a hidden terminal (dark green/teal theme, mono)
+dev.html            3D house / homelab map, projects, GitHub numbers and a hidden terminal (dark green/teal theme, mono)
 style.css           shared dual-theme stylesheet
 assets/
   i18n.js           IT/EN translations (data-i18n keys) + shared boot logic
@@ -67,13 +67,16 @@ assets/
   chef-board.js     CSS 3D version of the board: fallback without WebGL, flat with reduced motion
   wood-board.webp   wood texture of the board
   chef-plates.js    the dish gallery (zoom view) and the behind-the-scenes clips on chef.html
-  dev-lab.js        the homelab map on dev.html (scroll-driven, follows the current step on phones)
-  dev-projects.js   pointer light on project cards
+  dev-hero.js       packets running along the hero grid on dev.html
+  dev-lab.js        the homelab steps and the flat map on dev.html (fallback without WebGL or with reduced motion)
+  dev-3d.js         starts the 3D house, or leaves the flat map
+  dev-scene.js      generated bundle: the WebGL house with three.js (MIT), loaded only when WebGL is available
+  dev-projects.js   pointer light and tilt on project cards
   projects.js       dynamic renderer + category filters for "More projects"
   projects.json     auto-generated index of public repos tagged with `showcase`
   projects-overrides.json   optional Italian copy, titles, badges and license overrides
-  dev-stats.js      GitHub numbers drawn in the page from stats.json (published by the profile workflow)
-  dev-terminal.js   the hidden terminal (press ~ on dev.html)
+  dev-stats.js      GitHub numbers and the commit city, drawn from stats.json (published by the profile workflow)
+  dev-terminal.js   the hidden terminal (press ~ on dev.html), it also drives the 3D house
   piatti/           dish photos (NN.webp 1080 px, NN-540.webp for the grid) and the three muted clips with posters
   favicon.svg       site icon
   giovanni-chef.webp / giovanni-dev.webp   portraits
@@ -93,6 +96,13 @@ tools/
 ---
 
 ## 🧩 Hybrid Projects (`dev.html`)
+
+`assets/dev-scene.js` is built from `tools/dev-scene/scene.js`. To rebuild it, in an empty folder with a copy of that file:
+
+```bash
+npm i three@0.170.0 esbuild
+npx esbuild scene.js --bundle --minify --format=iife --global-name=DevScene --charset=utf8 --legal-comments=eof --outfile=dev-scene.js
+```
 
 The Dev page combines a curated **Featured** section (`Arborae` full-width banner + 3 featured cards: `d2ha`, `GymMaster`, `Floor3d Card`) with an automated **More projects** catalog powered by GitHub:
 

@@ -48,57 +48,66 @@
     return d;
   }
 
-  function niceMax(v) {
-    if (v <= 4) return 4;
-    const step = Math.pow(10, Math.floor(Math.log10(v)));
-    for (const m of [1, 2, 2.5, 5, 10]) if (m * step >= v) return m * step;
-    return 10 * step;
-  }
+  /* La città: ogni palazzo è una settimana, alto quanto i suoi contributi. */
+  function city(weeks, W, H) {
+    const base = H - 34, top = 40, pad = W < 600 ? 14 : 24, step = (W - pad * 2) / weeks.length;
+    const max = Math.max(1, ...weeks.map(w => w.count));
+    const bw = Math.max(3, step - (step > 12 ? 3 : 1.2));
+    let seed = 5; // sempre le stesse finestre: la città non cambia a ogni ridisegno
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const f = v => v.toFixed(1);
+    const svg = sv('svg', { class: 'skyline', viewBox: `0 0 ${W} ${H}`, role: 'img',
+      'aria-label': fill(t('dev.st.aria', '{n}'), { n: fmt(weeks.reduce((a, w) => a + w.count, 0)) }) });
+    const defs = sv('defs', {}, svg);
+    const grad = sv('linearGradient', { id: 'city-wall', x1: 0, x2: 1 }, defs);
+    sv('stop', { 'stop-color': '#1d3b36' }, grad);
+    sv('stop', { offset: 1, 'stop-color': '#11231f' }, grad);
+    sv('rect', { width: W, height: base }, sv('clipPath', { id: 'city-ground' }, defs));
 
-  function chart(weeks, width) {
-    const h = width < 520 ? 170 : 200;
-    const pad = { l: 34, r: 8, t: 22, b: 24 };
-    const pw = width - pad.l - pad.r, ph = h - pad.t - pad.b;
-    const counts = weeks.map(w => w.count);
-    const sorted = counts.slice().sort((a, b) => b - a);
-    // una settimana fuori scala non deve schiacciare tutte le altre
-    const ref = sorted[0] > 2 * sorted[1] && sorted[1] > 0 ? sorted[1] : sorted[0];
-    const max = niceMax(ref || 1);
-    const total = counts.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < W / 9; i++) sv('circle', { cx: f(rnd() * W), cy: f(rnd() * base * 0.75), r: f(0.4 + rnd() * 0.8), fill: '#cfe8e0', opacity: (0.2 + rnd() * 0.5).toFixed(2) }, svg);
+    const mr = W < 600 ? 16 : 26, mx = W * 0.3, my = base * 0.3;
+    [[0, 0, 1, '#e9f1e4'], [-0.3, -0.2, 0.22, '#cfdccd'], [0.3, 0.32, 0.15, '#cfdccd']].forEach(([x, y, r, c]) =>
+      sv('circle', { cx: f(mx + mr * x), cy: f(my + mr * y), r: f(mr * r), fill: c }, svg));
 
-    const svg = sv('svg', { class: 'activity', viewBox: `0 0 ${width} ${h}`, width, height: h, role: 'img',
-      'aria-label': fill(t('dev.st.aria', '{n}'), { n: fmt(total) }) });
-    [0, max / 2, max].forEach(v => {
-      const y = pad.t + ph - (v / max) * ph;
-      sv('line', { class: 'grid', x1: pad.l, x2: width - pad.r, y1: y, y2: y }, svg);
-      sv('text', { class: 'axis', x: pad.l - 8, y: y + 4, 'text-anchor': 'end' }, svg).textContent = fmt(v);
-    });
-
-    const band = pw / weeks.length, bw = Math.max(2, band * 0.62);
-    const months = new Intl.DateTimeFormat(locale(), { month: 'short' });
-    let lastMonth = -1, lastLabelX = -Infinity;
+    const town = sv('g', { 'clip-path': 'url(#city-ground)' }, svg);
     weeks.forEach((w, i) => {
-      const x = pad.l + i * band + (band - bw) / 2;
-      const over = w.count > max;
-      const bh = Math.max(w.count ? 2 : 0, (Math.min(w.count, max) / max) * ph);
-      const r = sv('rect', { class: 'bar' + (i === weeks.length - 1 ? ' last' : '') + (over ? ' over' : ''),
-        x: x.toFixed(1), y: (pad.t + ph - bh).toFixed(1), width: bw.toFixed(1), height: bh.toFixed(1), rx: Math.min(2, bw / 2) }, svg);
-      sv('title', {}, r).textContent = fill(t('dev.st.bar', '{d}: {n}'), { d: range(w.start, w.end), n: fmt(w.count) });
-      if (over) {
-        sv('text', { class: 'over-label', x: (x + bw / 2).toFixed(1), y: pad.t - 8, 'text-anchor': 'middle' }, svg).textContent = '↑ ' + fmt(w.count);
+      if (!w.count) return;
+      const x = pad + i * step, bh = Math.max(4, w.count / max * (base - top)), y = base - bh;
+      const b = sv('g', { class: 'b', 'data-i': i, style: `--h:${Math.ceil(bh + 16)}px;transition-delay:${i * 14}ms` }, town);
+      sv('rect', { class: 'wall', x: f(x), y: f(y), width: f(bw), height: f(bh + 1), fill: 'url(#city-wall)' }, b);
+      const cols = Math.max(1, Math.floor((bw - 2) / 5)), cw = (bw - 2) / cols;
+      for (let q = y + 4; q < base - 4; q += 7) for (let c = 0; c < cols; c++) {
+        const n = rnd();
+        if (n > 0.26) sv('rect', { x: f(x + 1 + c * cw + cw * 0.18), y: f(q), width: f(cw * 0.64), height: 3.4, fill: n > 0.85 ? '#ffc878' : '#34d399', opacity: (0.45 + n * 0.5).toFixed(2) }, b);
       }
-      const m = day(w.start).getMonth();
-      if (m !== lastMonth) {
-        lastMonth = m;
-        const lx = x + bw / 2;
-        if (i > 0 && lx - lastLabelX > (width < 520 ? 44 : 30)) {
-          sv('text', { class: 'axis', x: lx.toFixed(1), y: h - 6, 'text-anchor': 'middle' }, svg).textContent = months.format(day(w.start)).replace('.', '');
-          lastLabelX = lx;
-        }
+      if (w.count === max) {
+        sv('path', { d: `M${f(x + bw / 2)},${f(y)}v-12`, stroke: '#5fb3a6' }, b);
+        sv('circle', { cx: f(x + bw / 2), cy: f(y - 13), r: 2, fill: '#ff7a6b' }, b);
       }
     });
-    sv('line', { class: 'base', x1: pad.l, x2: width - pad.r, y1: pad.t + ph, y2: pad.t + ph }, svg);
-    return { svg, total };
+    sv('path', { d: `M0,${base}H${W}`, stroke: '#34d399', 'stroke-opacity': 0.5 }, svg);
+
+    const months = new Intl.DateTimeFormat(locale(), { month: 'short' });
+    let month = day(weeks[0].start).getMonth(), shown = -99;
+    weeks.forEach((w, i) => {
+      const m = day(w.end).getMonth(), x = pad + (i + 0.5) * step;
+      if (m === month) return;
+      month = m;
+      if (x - shown < 44 || x > W - 20) return;
+      sv('text', { x: x.toFixed(0), y: base + 21, 'text-anchor': 'middle' }, svg).textContent = months.format(day(w.end)).replace('.', '');
+      shown = x;
+    });
+    // il numero sopra i palazzi più alti, se non si pestano
+    const peaks = [];
+    weeks.map((w, i) => [w.count, i]).sort((a, b) => b[0] - a[0]).slice(0, 4).forEach(([n, i]) => {
+      if (n < max * 0.4 || peaks.some(p => Math.abs(p - i) * step < 40)) return;
+      peaks.push(i);
+      const x = Math.min(W - pad - 14, Math.max(pad + 14, pad + i * step + bw / 2));
+      sv('text', { class: 'peak', x: x.toFixed(0), y: (base - n / max * (base - top) - (n === max ? 21 : 8)).toFixed(0), 'text-anchor': 'middle' }, svg).textContent = fmt(n);
+    });
+
+    const at = e => Math.floor(((e.clientX - svg.getBoundingClientRect().left) / svg.clientWidth * W - pad) / step);
+    return { svg, at };
   }
 
   function render() {
@@ -113,8 +122,6 @@
       tile(fmt(s.length), t('dev.st.streak', 'giorni di fila, il record'), s.length ? range(s.start, s.end) : ''),
       tile(fmt(data.repos), t('dev.st.repos', 'repository pubblici'))
     );
-
-    const panels = el('div', 'stat-panels');
 
     const langs = el('figure', 'stat-panel langs');
     langs.append(el('figcaption', '', t('dev.st.langs', 'Linguaggi')));
@@ -135,11 +142,14 @@
     barEl.setAttribute('aria-hidden', 'true');
     langs.append(barEl, listEl);
 
-    const act = el('figure', 'stat-panel act');
-    const cap = el('figcaption');
-    const plot = el('div', 'act-plot');
-    act.append(cap, plot);
-    panels.append(langs, act);
+    const total = data.weekly.reduce((a, w) => a + w.count, 0);
+    const box = el('div', 'city');
+    const head = el('div', 'city-top');
+    const sum = el('p', 'city-sum'), big = el('b', '', fmt(total));
+    sum.append(big, el('span', '', t('dev.st.weekly', 'contributi negli ultimi 12 mesi')));
+    const hint = t('dev.st.tip', ''), tip = el('p', 'city-tip', hint);
+    head.append(sum, tip);
+    box.append(head);
 
     const foot = el('p', 'stats-foot');
     foot.append(fill(t('dev.st.updated', 'aggiornato il {d}'), {
@@ -149,14 +159,46 @@
     a.href = PROFILE; a.target = '_blank'; a.rel = 'noreferrer';
     foot.append(a);
 
-    body.append(tiles, panels, foot);
+    body.append(tiles, box, langs, foot);
 
-    // il grafico si disegna alla larghezza vera, così le scritte restano leggibili anche sul telefono
-    const { svg, total } = chart(data.weekly, Math.max(260, Math.floor(plot.clientWidth)));
-    plot.append(svg);
-    cap.append(el('span', '', t('dev.st.weekly', 'Contributi a settimana · ultimi 12 mesi')), el('b', '', fmt(total)));
+    // si disegna alla larghezza vera, così le scritte restano leggibili anche sul telefono
+    const W = Math.max(260, Math.floor(box.clientWidth));
+    const { svg, at } = city(data.weekly, W, W < 600 ? 250 : 330);
+    box.append(svg);
+    const clear = () => { const hot = svg.querySelector('.hot'); if (hot) hot.classList.remove('hot'); };
+    const pick = e => {
+      clear();
+      const i = at(e), w = data.weekly[i];
+      if (!w) { tip.textContent = hint; return; }
+      tip.textContent = fill(t('dev.st.bar', '{d}: {n}'), { d: range(w.start, w.end), n: fmt(w.count) });
+      const b = svg.querySelector(`[data-i="${i}"]`);
+      if (b) b.classList.add('hot');
+    };
+    svg.addEventListener('pointermove', pick);
+    svg.addEventListener('pointerdown', pick);
+    svg.addEventListener('pointerleave', () => { clear(); tip.textContent = hint; });
+
+    // la prima volta i palazzi salgono e il totale conta, quando la città entra in vista
+    if (risen || !window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    svg.classList.add('wait');
+    if (seen) seen.disconnect();
+    seen = new IntersectionObserver(e => {
+      if (!e[e.length - 1].isIntersecting) return;
+      seen.disconnect();
+      risen = true;
+      requestAnimationFrame(() => svg.classList.remove('wait'));
+      const t0 = performance.now();
+      const count = now => {
+        const p = Math.min(1, Math.max(0, now - t0) / 1300);
+        big.textContent = fmt(Math.round(total * (1 - (1 - p) ** 4)));
+        if (p < 1) requestAnimationFrame(count);
+      };
+      requestAnimationFrame(count);
+    }, { threshold: 0.25 });
+    seen.observe(svg);
   }
 
+  let risen = false, seen = null;
   let lastWidth = 0;
   window.addEventListener('resize', () => {
     const w = body.clientWidth;

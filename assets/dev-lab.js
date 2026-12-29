@@ -2,7 +2,8 @@
    Mentre si scorre la sezione resta ferma, i passi (li .lab-step in dev.html) accendono
    i pezzi uno alla volta e sulle linee accese viaggiano i "pacchetti".
    Sul telefono c'è uno schema compatto a tre colonne, sempre intero: le linee corrono
-   negli spazi tra i riquadri. Senza JS i passi restano una lista normale. */
+   negli spazi tra i riquadri. Senza JS i passi restano una lista normale.
+   Con la classe .gl-on (assets/dev-3d.js) al posto della mappa c'è la casa in 3D: passi e scorrimento restano questi. */
 (function () {
   const section = document.getElementById('lab');
   const svg = document.getElementById('lab-map');
@@ -158,6 +159,7 @@
       }
     }
     steps.forEach((s, n) => s.li.classList.toggle('now', n === i));
+    document.dispatchEvent(new CustomEvent('labstep', { detail: i }));
     dots.forEach((b, n) => {
       b.classList.toggle('now', n === i);
       b.classList.toggle('seen', n < i);
@@ -166,14 +168,23 @@
   }
 
   /* ---------- scorrimento ---------- */
-  function span() { return section.offsetHeight - window.innerHeight; }
+  const sticky = section.querySelector('.lab-sticky');
+  const gl = () => section.classList.contains('gl-on');
+  function span() { return section.offsetHeight - (gl() ? sticky.offsetHeight : window.innerHeight); }
 
   function goTo(n) {
-    const top = section.getBoundingClientRect().top + window.scrollY;
+    const r = section.getBoundingClientRect(), top = r.top + window.scrollY;
+    if (gl()) {
+      // nella scena il passo è completo verso i tre quarti; da lontano si salta, senza attraversare tutta la pagina
+      const near = r.top < 200 && r.bottom > window.innerHeight - 200;
+      window.scrollTo({ top: top + span() * (n + 0.72) / steps.length, behavior: near && !reduce.matches ? 'smooth' : 'instant' });
+      return;
+    }
     window.scrollTo({ top: top + span() * (n + 0.5) / steps.length, behavior: reduce.matches ? 'auto' : 'smooth' });
   }
 
   function size() {
+    if (gl()) { section.style.height = ''; return; } // altezza nel foglio di stile
     // uno schermo fermo più poco più di mezzo schermo per ogni passo
     section.style.height = Math.round(window.innerHeight * (1 + 0.55 * (steps.length - 1))) + 'px';
   }
@@ -199,4 +210,5 @@
   phone.addEventListener('change', () => { draw(); show(current, true); });
   reduce.addEventListener('change', () => show(current, true));
   document.addEventListener('langchange', texts);
+  window.devLab = { goTo, relayout() { size(); onScroll(); } };
 })();

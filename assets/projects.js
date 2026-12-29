@@ -149,6 +149,7 @@
   function renderProjectCard(item) {
     const card = document.createElement('article');
     card.className = 'proj';
+    card.dataset.name = item.name;
     if (item.image) {
       card.style.setProperty('--bg-img', 'url("' + item.image + '")');
     }
@@ -228,9 +229,26 @@
       btn.addEventListener('click', () => {
         if (state.activeCategory === opt.key) return;
         state.activeCategory = opt.key;
-        render();
+        slide(render);
       });
       filtersEl.appendChild(btn);
+    });
+  }
+
+  // Filtro: posizioni prima, cambio, poi le schede scivolano da dove erano (o appaiono)
+  function slide(change) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !gridEl.animate) { change(); return; }
+    const cards = () => new Map(Array.from(gridEl.querySelectorAll('.proj[data-name]')).map(c => [c.dataset.name, c]));
+    const before = new Map(Array.from(cards(), ([n, c]) => [n, c.getBoundingClientRect()]));
+    change();
+    cards().forEach((c, n) => {
+      const old = before.get(n), now = c.getBoundingClientRect();
+      if (!old) {
+        c.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
+      } else if (old.left !== now.left || old.top !== now.top) {
+        c.animate([{ transform: `translate(${old.left - now.left}px, ${old.top - now.top}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      }
     });
   }
 

@@ -50,6 +50,7 @@
 
   <!-- Hero -->
   <section class="page-hero dark">
+    <canvas id="hero-net" aria-hidden="true"></canvas>
     <img class="portrait" src="assets/giovanni-dev.webp" alt="Avatar dev di Giovanni La Cascia" width="168"
       height="168" />
     <span class="side-kicker" data-i18n="dev.kicker">// di notte</span>
@@ -74,6 +75,10 @@
 
     <section class="lab" id="lab" aria-labelledby="lab-title">
       <div class="lab-sticky">
+        <!-- casa in 3D: visibile solo quando parte (assets/dev-3d.js), altrimenti c'è la mappa -->
+        <canvas id="casa3d" role="img" aria-label="Casa in 3D di notte, vista dall’alto: cucina, soggiorno, camera e studio con il mini PC." data-i18n-label="dev.casa.aria"></canvas>
+        <div id="casa-tags" aria-hidden="true"></div>
+        <div class="twin-frame" aria-hidden="true"><span>floor3d-card</span><span data-i18n="dev.casa.live">● dal vivo</span></div>
         <div class="container lab-grid">
           <div class="lab-panel">
             <ol class="lab-steps" id="lab-steps">
@@ -99,11 +104,6 @@
                 <p data-i18n="dev.lab.s5">Le notifiche della casa arrivano sul PC Windows, in sovrimpressione sopra tutto il resto.</p>
                 <a href="https://github.com/giosci1994/PC-MQTT-Notifier" target="_blank" rel="noreferrer">Repo ↗</a>
               </li>
-              <li class="lab-step" data-on="floor" data-now="floor" data-edges="ha-floor">
-                <h3>floor3d-card</h3>
-                <p data-i18n="dev.lab.s6">La casa in 3D dentro la dashboard: ogni stanza si colora con i suoi sensori. È nella lista ufficiale di HACS.</p>
-                <a href="https://github.com/giosci1994/floor3d-card" target="_blank" rel="noreferrer">Repo ↗</a>
-              </li>
               <li class="lab-step" data-on="net traefik nextcloud" data-now="traefik net" data-edges="net-traefik traefik-nextcloud traefik-ha">
                 <h3 data-i18n="dev.lab.s7.t">Traefik e il tunnel</h3>
                 <p data-i18n="dev.lab.s7">Il tunnel Cloudflare porta i servizi fuori casa senza aprire porte sul router. Traefik smista ogni richiesta al container giusto, Nextcloud compreso.</p>
@@ -112,8 +112,15 @@
                 <h3>Pi-hole &amp; WireGuard</h3>
                 <p data-i18n="dev.lab.s8">Pi-hole filtra pubblicità e tracker per tutta la rete di casa. WireGuard è la VPN per rientrare quando sono fuori.</p>
               </li>
+              <li class="lab-step" data-on="floor" data-now="floor" data-edges="ha-floor">
+                <h3>floor3d-card</h3>
+                <p data-i18n="dev.lab.s6">La casa in 3D dentro la dashboard: ogni stanza si colora con i suoi sensori. È nella lista ufficiale di HACS.</p>
+                <a href="https://github.com/giosci1994/floor3d-card" target="_blank" rel="noreferrer">Repo ↗</a>
+              </li>
             </ol>
             <div class="lab-dots" id="lab-dots" role="group" aria-label="Passi della mappa" data-i18n-label="dev.lab.dots"></div>
+            <p class="lab-hint" id="lab-hint"></p>
+            <p class="lab-note" data-i18n="dev.casa.note">Casa e valori sono d’esempio.</p>
           </div>
           <div class="lab-view" id="lab-view">
             <svg class="lab-map" id="lab-map" role="img" aria-labelledby="lab-title"></svg>
@@ -223,13 +230,13 @@
       <div class="section-head reveal">
         <span class="dev-kicker">// git log --stat</span>
         <h2 id="stats-title" data-i18n="dev.st.title">Un anno di commit</h2>
-        <p data-i18n="dev.st.lead">I numeri del mio profilo GitHub, aggiornati ogni giorno.</p>
+        <p data-i18n="dev.st.lead">I numeri del mio profilo GitHub, aggiornati ogni giorno. Ogni palazzo è una settimana: più contributi, più piani.</p>
       </div>
       <div class="stats-body" id="stats-body" aria-live="polite"></div>
     </div>
   </section>
 
-  <dialog class="term-dialog" id="term" aria-label="Terminale" data-i18n-label="dev.term.title">
+  <dialog class="term-dialog" id="term" tabindex="-1" aria-label="Terminale" data-i18n-label="dev.term.title">
     <div class="term">
       <div class="term-bar">
         <span class="term-host">giovanni@homelab: ~</span>
@@ -246,6 +253,8 @@
       <div class="term-tips" id="term-tips"></div>
     </div>
   </dialog>
+
+  <div class="house-toast" id="house-toast" role="status"></div>
 
   <footer class="footer">
     <div class="container footer-inner">
@@ -284,7 +293,9 @@
   </footer>
 
   <script src="assets/i18n.js"></script>
+  <script src="assets/dev-hero.js"></script>
   <script src="assets/dev-lab.js"></script>
+  <script src="assets/dev-3d.js"></script>
   <script src="assets/dev-projects.js"></script>
   <script src="assets/projects.js"></script>
   <script src="assets/dev-stats.js"></script>

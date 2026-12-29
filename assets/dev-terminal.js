@@ -1,10 +1,11 @@
 /* Pagina Dev: il terminale nascosto.
    Si apre premendo ~ da qualsiasi punto della pagina, o col pulsante nell'intestazione.
+   Si aggancia in basso e la pagina resta usabile: alcuni comandi muovono la casa in 3D (window.casa, da dev-3d.js).
    I comandi rispondono nella lingua scelta per il sito. */
 (function () {
   const dlg = document.getElementById('term');
   const openBtn = document.getElementById('term-open');
-  if (!dlg || typeof dlg.showModal !== 'function') return;
+  if (!dlg || typeof dlg.show !== 'function') return;
 
   const out = document.getElementById('term-out');
   const body = document.getElementById('term-body');
@@ -23,6 +24,10 @@
         '  whoami           chi sono',
         '  contatti         dove trovarmi',
         '  cd chef          l’altra metà del sito',
+        '  luci off         spegne la casa (luci on, luci cucina off, luci auto)',
+        '  notifica ciao    manda un messaggio al PC dello studio',
+        '  mqtt             ascolta i messaggi della casa',
+        '  docker ps        i container (docker restart ne riavvia uno)',
         '  lang it | en     cambia lingua',
         '  sudo make coffee prova',
         '  clear            pulisce lo schermo',
@@ -40,6 +45,15 @@
       cdChef: '→ in cucina…', cdHome: '→ a casa…', cdNo: d => `cd: ${d}: qui ci sono solo chef e home`,
       lsNo: a => `ls: ${a}: file o directory inesistente`,
       langOk: l => `lingua: ${l}`, langNo: 'uso: lang it | lang en',
+      noHouse: 'La casa 3D non è attiva su questo dispositivo: qui c’è solo la mappa.',
+      lightsUse: ['uso: luci on | off | auto, oppure luci cucina off', 'stanze: cucina, soggiorno, camera, studio'],
+      lightsTopic: r => `→ pubblico su casa/${r || 'tutte'}/luce/set`,
+      lightsAuto: 'Le luci tornano a seguire lo scorrimento.',
+      lightsOk: (r, on) => `${r ? 'Luce in ' + r : 'Tutte le luci'}: ${on ? 'on' : 'off'}`,
+      notifyDefault: 'La moka è pronta', notifyTopic: '→ pubblico su casa/studio/pc/notifica', notifyOk: m => `Consegnata: “${m}”`,
+      mqtt: 'in ascolto su casa/# (valori d’esempio)',
+      dockerHead: ['NOME', 'STATO'], dockerUse: 'uso: docker ps | docker restart',
+      restart: ['pi-hole: fermo…', 'pi-hole: di nuovo attivo, d2ha avvisa Home Assistant'],
       unknown: c => `${c}: comando non trovato. Prova help.`
     },
     en: {
@@ -51,6 +65,10 @@
         '  whoami           who I am',
         '  contact          where to find me',
         '  cd chef          the other half of the site',
+        '  lights off       turns the house off (lights on, lights kitchen off, lights auto)',
+        '  notify hello     sends a message to the study PC',
+        '  mqtt             listens to the house messages',
+        '  docker ps        the containers (docker restart restarts one)',
         '  lang it | en     switch language',
         '  sudo make coffee try it',
         '  clear            clear the screen',
@@ -68,6 +86,15 @@
       cdChef: '→ to the kitchen…', cdHome: '→ going home…', cdNo: d => `cd: ${d}: only chef and home live here`,
       lsNo: a => `ls: ${a}: no such file or directory`,
       langOk: l => `language: ${l}`, langNo: 'usage: lang it | lang en',
+      noHouse: 'The 3D house is not running on this device: only the map is here.',
+      lightsUse: ['usage: lights on | off | auto, or lights kitchen off', 'rooms: kitchen, living, bedroom, study'],
+      lightsTopic: r => `→ publishing to home/${r || 'all'}/light/set`,
+      lightsAuto: 'The lights follow the scroll again.',
+      lightsOk: (r, on) => `${r ? 'Light in the ' + r : 'All lights'}: ${on ? 'on' : 'off'}`,
+      notifyDefault: 'Coffee is ready', notifyTopic: '→ publishing to home/study/pc/notification', notifyOk: m => `Delivered: “${m}”`,
+      mqtt: 'listening on home/# (example values)',
+      dockerHead: ['NAME', 'STATUS'], dockerUse: 'usage: docker ps | docker restart',
+      restart: ['pi-hole: stopped…', 'pi-hole: running again, d2ha tells Home Assistant'],
       unknown: c => `${c}: command not found. Try help.`
     }
   };
@@ -103,7 +130,58 @@
     return rows;
   }
 
+  /* ---------- la casa in 3D ---------- */
+  const house = () => window.casa || null;
+  const site = key => (window.siteT && window.siteT(key)) || '';
+  const visit = step => { if (house() && window.devLab) window.devLab.goTo(step); };
+  // nomi delle stanze accettati, in tutte e due le lingue
+  const ROOMS = { cucina: 'cucina', kitchen: 'cucina', soggiorno: 'soggiorno', living: 'soggiorno', camera: 'camera', bedroom: 'camera', studio: 'studio', study: 'studio' };
+  const toastEl = document.getElementById('house-toast');
+  let toastTimer = 0;
+  function showToast(text) {
+    if (!toastEl) return;
+    const from = document.createElement('small');
+    from.textContent = 'PC-MQTT-Notifier';
+    toastEl.replaceChildren(from, text);
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 4200);
+  }
+
   const COMMANDS = {
+    luci: arg => {
+      const words = (arg || '').toLowerCase().split(/\s+/).filter(Boolean);
+      const name = words.find(w => Object.hasOwn(ROOMS, w)), mode = words.find(w => /^(on|off|auto)$/.test(w));
+      if (!mode || words.length !== (name ? 2 : 1) || (name && mode === 'auto')) return T().lightsUse.map((l, i) => [i ? 'faint' : 'warn', l]);
+      if (!house()) return [['warn', T().noHouse]];
+      if (mode === 'auto') house().auto(); else house().luci(mode === 'on', name && ROOMS[name]);
+      visit(1);
+      return [['muted', T().lightsTopic(name)], ['ok', mode === 'auto' ? T().lightsAuto : T().lightsOk(name, mode === 'on')]];
+    },
+    notifica: arg => {
+      const text = (arg || T().notifyDefault).slice(0, 60);
+      showToast(text);
+      if (house()) { house().notifica(text); visit(4); }
+      return [['muted', T().notifyTopic], ['ok', T().notifyOk(text)]];
+    },
+    mqtt: () => {
+      visit(2);
+      return [['muted', T().mqtt]].concat([1, 2, 3, 4].map(n => {
+        const [topic, value] = site('dev.casa.m' + n).split(' ');
+        return ['', topic.padEnd(28) + value];
+      }));
+    },
+    docker: arg => {
+      if (arg === 'ps') {
+        return [['muted', T().dockerHead[0].padEnd(18) + T().dockerHead[1]]]
+          .concat(['home-assistant', 'mqtt', 'd2ha', 'traefik', 'nextcloud', 'pi-hole', 'wireguard'].map(n => ['', n.padEnd(18) + site('dev.casa.on')]));
+      }
+      if (/^restart( pi-hole)?$/.test(arg || '')) {
+        if (house()) { visit(3); house().riavvia(); }
+        return T().restart.map((l, i) => [i ? 'ok' : 'muted', l]);
+      }
+      return [['warn', T().dockerUse]];
+    },
     help: () => T().help.map((l, i) => [i ? '' : 'muted', l]),
     ls: arg => (!arg || /^(progetti|projects|\.|~)$/.test(arg))
       ? projects().map(p => ['', (p.wip ? '◐ ' : '● ') + p.name]).concat([['faint', T().legend]])
@@ -131,12 +209,14 @@
       ? [['muted', T().coffeePwd], ['ok', T().coffee], ['faint', T().coffeeNote]]
       : [['warn', T().sudoNo]]),
     clear: () => { out.textContent = ''; return []; },
-    exit: () => { setTimeout(() => dlg.close(), 120); return []; }
+    exit: () => { setTimeout(close, 120); return []; }
   };
   COMMANDS.aiuto = COMMANDS.help;
   COMMANDS.contact = COMMANDS.contatti;
   COMMANDS.contacts = COMMANDS.contatti;
   COMMANDS.dir = COMMANDS.ls;
+  COMMANDS.lights = COMMANDS.luci;
+  COMMANDS.notify = COMMANDS.notifica;
 
   function print(rows) {
     rows.forEach(r => {
@@ -167,7 +247,7 @@
       history.push(clean);
       hpos = history.length;
       const [cmd, ...rest] = clean.split(/\s+/);
-      const fn = COMMANDS[cmd.toLowerCase()];
+      const name = cmd.toLowerCase(), fn = Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : null;
       print(fn ? fn(rest.join(' ')) : [['warn', T().unknown(cmd)]]);
     }
     body.scrollTop = body.scrollHeight;
@@ -175,7 +255,7 @@
 
   form.addEventListener('submit', e => { e.preventDefault(); run(input.value); input.value = ''; });
 
-  const COMPLETE = ['help', 'ls', 'neofetch', 'whoami', 'contatti', 'contact', 'cd chef', 'lang it', 'lang en', 'sudo make coffee', 'clear', 'exit'];
+  const COMPLETE = ['help', 'luci off', 'luci on', 'luci auto', 'lights off', 'lights on', 'lights auto', 'notifica ', 'notify ', 'mqtt', 'docker ps', 'docker restart', 'ls', 'neofetch', 'whoami', 'contatti', 'contact', 'cd chef', 'lang it', 'lang en', 'sudo make coffee', 'clear', 'exit'];
   input.addEventListener('keydown', e => {
     if (e.key === 'ArrowUp' && history.length) {
       e.preventDefault(); hpos = Math.max(0, hpos - 1); input.value = history[hpos];
@@ -191,32 +271,42 @@
     if (!String(window.getSelection())) input.focus({ preventScroll: true });
   });
 
-  ['neofetch', 'ls', 'whoami', 'sudo make coffee', 'help'].forEach(c => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = c;
-    b.addEventListener('click', () => { run(c); input.focus({ preventScroll: true }); });
-    tips.appendChild(b);
-  });
+  const touch = window.matchMedia('(hover: none)');
+  const TIPS = {
+    it: ['luci off', 'luci on', 'notifica ciao', 'mqtt', 'docker restart', 'neofetch', 'ls', 'sudo make coffee', 'help'],
+    en: ['lights off', 'lights on', 'notify hello', 'mqtt', 'docker restart', 'neofetch', 'ls', 'sudo make coffee', 'help']
+  };
+  function drawTips() {
+    tips.replaceChildren(...TIPS[lang()].map(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = c;
+      // sul telefono niente tastiera: coprirebbe la casa
+      b.addEventListener('click', () => { run(c); if (!touch.matches) input.focus({ preventScroll: true }); });
+      return b;
+    }));
+  }
+  drawTips();
+  document.addEventListener('langchange', drawTips);
 
   let started = false;
   function open() {
     if (dlg.open) return;
-    document.documentElement.classList.add('term-open');
-    dlg.showModal();
+    dlg.show();
     if (!started) {
       started = true;
       print([['faint', T().welcome]]);
       run('neofetch');
     }
-    input.focus({ preventScroll: true });
+    if (!touch.matches) input.focus({ preventScroll: true }); else dlg.focus({ preventScroll: true });
     body.scrollTop = body.scrollHeight;
   }
+  function close() {
+    dlg.close();
+    if (openBtn && dlg.contains(document.activeElement)) openBtn.focus({ preventScroll: true });
+  }
 
-  dlg.addEventListener('close', () => document.documentElement.classList.remove('term-open'));
-  dlg.querySelector('.term-close').addEventListener('click', () => dlg.close());
-  // clic fuori dalla finestra chiude
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelector('.term-close').addEventListener('click', close);
 
   if (openBtn) {
     openBtn.hidden = false;
@@ -224,8 +314,13 @@
   }
 
   document.addEventListener('keydown', e => {
-    if (dlg.open || e.defaultPrevented) return;
+    if (e.defaultPrevented) return;
     const tgt = e.target;
+    if (dlg.open) {
+      // Esc chiude sempre; ~ solo se non si sta scrivendo un comando
+      if (e.key === 'Escape' || ((e.key === '~' || e.key === '`') && !(tgt === input && input.value))) { e.preventDefault(); close(); }
+      return;
+    }
     if (tgt && (tgt.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tgt.tagName))) return;
     const tilde = e.key === '~';
     const backquote = e.code === 'Backquote' && !e.ctrlKey && !e.metaKey && !e.altKey;
