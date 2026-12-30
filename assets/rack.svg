@@ -1,0 +1,22 @@
+<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="top" x2="1" y2="1"><stop stop-color="#196961"/><stop offset=".62" stop-color="#093239"/><stop offset="1" stop-color="#0b4847"/></linearGradient>
+<pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse"><path d="M0,18,36,0,72,18,36,36Z" fill="none" stroke="#52ffdc" opacity=".17"/></pattern>
+<radialGradient id="halo"><stop stop-color="#0be5be" stop-opacity=".42"/><stop offset="1" stop-color="#011019" stop-opacity="0"/></radialGradient>
+<g id="unit" stroke="#54d8c6" stroke-width="1.3" stroke-linejoin="round">
+<path fill="#072428" d="M200,225,380,315,560,225V271L380,361,200,271Z"/>
+<path fill="#03141d" d="M380,315,560,225V271L380,361Z"/>
+<path fill="url(#top)" d="M200,225,380,135,560,225,380,315Z"/>
+<path fill="none" d="M223,225,380,146,537,225,380,303Z" opacity=".4"/>
+<path stroke="#52ffe3" stroke-width="4" d="M205,275,380,363,555,275"/>
+<path stroke="#228081" stroke-width="21" stroke-dasharray="3 5" d="M415 320l119 -60"/>
+<g fill="#89ffe5" class="led"><circle cx="224" cy="260" r="4"/><circle cx="239" cy="267" r="4"/><circle cx="254" cy="275" r="4"/></g>
+<path stroke-width="5" d="M299 297l56 28"/>
+</g>
+<path id="bus" d="M-50,214,270,374,10,504M810,214,490,374,750,504M-50,340,145,438,145,472,420,610M810,340,615,438,615,472,340,610M-30,52,380,257,790,52M80,0,380,150,680,0"/>
+</defs>
+<style>@keyframes flow{to{stroke-dashoffset:-330}}@keyframes lift{to{transform:translateY(-13px)}}@media(prefers-reduced-motion:no-preference){.flow{animation:flow 4s linear infinite}.lid{animation:lift 3s ease-in-out infinite alternate}.led{animation:blink 2s infinite}}@keyframes blink{50%{opacity:.25}}</style>
+<path fill="url(#grid)" d="M0 0H760V600H0Z"/><ellipse cx="380" cy="300" rx="380" ry="300" fill="url(#halo)"/>
+<g fill="none" stroke="#4cfad4"><use href="#bus" opacity=".42"/><use href="#bus" class="flow" stroke-width="3" stroke-dasharray="40 290"/></g>
+<use href="#unit" y="115"/><use href="#unit" y="44"/>
+<g class="lid"><g transform="translate(0 -35)"><use href="#unit"/><path d="M359,205,323,222,359,241M401,205,437,222,401,241M393,196,367,250" fill="none" stroke="#99ffeb" stroke-width="7"/></g></g></svg>

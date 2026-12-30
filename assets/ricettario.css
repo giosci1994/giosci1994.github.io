@@ -1,0 +1,37 @@
+#ricettario {padding-bottom:0;scroll-margin-top:16px}
+#ricettario header {margin-bottom:26px}
+#ricettario h2 {font:600 clamp(2.2rem,4.3vw,4.25rem)/1.08 var(--font-serif);letter-spacing:-.045em}
+#ricettario [hidden],html[lang=en] #ricettario .it,html:not([lang=en]) #ricettario .en {display:none}
+.rc-sheets {display:grid;gap:32px;perspective:1500px;touch-action:pan-y pinch-zoom}
+.rc-leaf {display:grid;grid-template-columns:42% 58%;border:6px solid #6f3823;border-radius:10px;color:#392617;background:#fff9ea;box-shadow:0 3px #d6bd93,0 6px #7f4228,0 24px 24px -24px #25120899}
+.rc-front,.rc-back {padding:clamp(28px,4.6vw,65px);display:flex;flex-direction:column;justify-content:center}
+.rc-front {align-items:center;text-align:center;background:linear-gradient(90deg,#ebd6b880,transparent 11%,transparent 86%,#a8825330 99%,#8864406b)}
+.rc-back {background:linear-gradient(90deg,#78563055,transparent 8%,transparent 94%,#f1deb966)}
+.rc-front svg {width:52%;height:130px;margin:18px 0;fill:none;stroke:#96542a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rc-front h3 {font:italic 500 clamp(31px,3.8vw,58px)/1.08 var(--font-serif);letter-spacing:-.035em;text-wrap:balance}
+.rc-leaf small {color:#915024;text-transform:uppercase;letter-spacing:.13em;font:600 12px/1.5 var(--font-mono)}
+.rc-leaf dl {margin:0 0 24px;padding-bottom:22px;border-bottom:1px solid #ddc7a6}
+.rc-leaf dt {font:600 clamp(20px,2vw,28px)/1.2 var(--font-serif);margin:18px 0 4px;letter-spacing:-.025em}
+.rc-leaf dd,.rc-leaf p {font:400 15px/1.55 var(--font-sans);color:#685442;margin:0}
+.rc-leaf p {margin-top:8px}
+.rc-nav {display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,25px);margin-top:28px}
+.rc-nav button {padding:0 16px;min-height:44px;background:transparent;color:var(--ink);border:1px solid var(--paper-border);border-radius:24px;cursor:pointer;font:500 14px var(--font-sans)}
+.rc-nav button:hover {border-color:var(--amber)}
+.rc-nav output {font:13px var(--font-mono);white-space:nowrap}
+@media(max-width:700px){
+ .rc-leaf {grid-template-columns:1fr}
+ .rc-front {padding:16px 18px;display:grid;grid-template-columns:26% auto;text-align:left;gap:5px 16px;background:linear-gradient(#f2dfc1,transparent)}
+ .rc-front svg {grid-area:1/1/3/2;height:70px;width:100%;margin:0}
+ .rc-front h3 {font-size:26px}
+ .rc-back {padding:15px 20px 24px;background:none}
+ .rc-leaf dt {font-size:19px;margin-top:12px}
+ .rc-leaf dl {margin-bottom:15px;padding-bottom:14px}
+ .rc-nav button {font-size:13px;padding:0 9px}
+}
+/* Le pagine sovrapposte mantengono i comandi alla stessa altezza. */
+#ricettario[tabindex] .rc-leaf {grid-area:1/1}
+#ricettario[tabindex] .rc-leaf[hidden] {display:grid!important;visibility:hidden;pointer-events:none}
+@media(max-width:700px){
+ #ricettario{padding-top:28px;scroll-margin-top:0}
+ #ricettario header{margin-bottom:16px}
+}

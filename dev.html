@@ -17,26 +17,17 @@
   <meta property="og:image" content="https://giosci1994.github.io/assets/social-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="preload" as="image" href="assets/casa.webp" fetchpriority="high">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
-    rel="stylesheet">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css" />
-  <script>
-    /* Entrata animata solo se il movimento è permesso. Se Motion non arriva, la classe si toglie entro 1,5 s e niente resta nascosto. */
-    (function () {
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) return;
-      var root = document.documentElement;
-      root.classList.add('motion-ready');
-      window.__glcReveal = setTimeout(function () { root.classList.remove('motion-ready'); }, 1500);
-    })();
-  </script>
+
+<link rel="stylesheet" href="edition.css">
+<link rel="stylesheet" href="assets/lab.css">
+  <link rel="stylesheet" href="finitura.css">
 </head>
 
-<body data-page="dev" class="dev-page">
+<body id="inizio" data-page="dev" class="dev-page">
   <header class="topbar">
     <a class="top-link" href="index.html" data-i18n="nav.home">← Home</a>
     <div class="topbar-right">
@@ -51,25 +42,23 @@
   <!-- Hero -->
   <section class="page-hero dark">
     <canvas id="hero-net" aria-hidden="true"></canvas>
-    <img class="portrait" src="assets/giovanni-dev.webp" alt="Avatar dev di Giovanni La Cascia" width="168"
+    <div class="art" aria-hidden="true"></div><div class="signature"><img class="portrait" src="assets/giovanni-dev.webp" alt="Avatar dev di Giovanni La Cascia" width="168"
       height="168" />
-    <span class="side-kicker" data-i18n="dev.kicker">// di notte</span>
+    Giovanni La Cascia</div><span class="side-kicker" data-i18n="dev.kicker">// di notte</span>
     <h1 data-i18n="dev.title">Dev</h1>
-    <p class="tagline" data-i18n="dev.tagline">
-      IT enthusiast · Homelab &amp; Automation. Container, domotica e
-      software open source nati da problemi veri di casa.
-    </p>
+    <p class="tagline" data-i18n="dev.tagline">Nel tempo libero sviluppo software per la domotica. A casa uso Home Assistant e Docker per collegare sensori, luci e servizi.</p><div class="links"><a class="action" href="#projects"><span class="it">Progetti</span><span class="en">Projects</span> ↗</a><a class="secondary" href="#lab"><span class="it">Casa 3D</span><span class="en">3D house</span> ↗</a></div>
     <button class="term-open" type="button" id="term-open" hidden>
       <kbd>~</kbd><span data-i18n="dev.term.open">apri il terminale</span>
     </button>
   </section>
 
+  <nav class="route" aria-label="Menu"><div><a href="#inizio" aria-label="Top">↑</a><a href="#lab"><span class="it">Casa 3D</span><span class="en">3D house</span></a><a href="#projects"><span class="it">Progetti</span><span class="en">Projects</span></a><a href="#more-projects"><span class="it">Catalogo</span><span class="en">Catalog</span></a><a href="#contatti"><span class="it">Contatti</span><span class="en">Contact</span></a></div><i aria-hidden="true"></i></nav>
   <section class="dev-zone">
     <div class="container section lab-intro">
       <div class="section-head reveal">
         <span class="dev-kicker">// homelab.map</span>
-        <h2 id="lab-title" data-i18n="dev.lab.title">Come gira casa mia</h2>
-        <p data-i18n="dev.lab.lead">Un mini PC, qualche container e tanti messaggi MQTT. Scorri: i pezzi si accendono uno alla volta e i dati iniziano a viaggiare.</p>
+        <h2 id="lab-title" data-i18n="dev.lab.title">Come funziona la mia casa</h2>
+        <p data-i18n="dev.lab.lead">Scorri per seguire i messaggi MQTT dal mini PC ai servizi di casa e vedere come funzionano le automazioni.</p>
       </div>
     </div>
 
@@ -88,20 +77,20 @@
               </li>
               <li class="lab-step" data-on="ha casa" data-now="ha" data-edges="casa-ha">
                 <h3>Home Assistant</h3>
-                <p data-i18n="dev.lab.s2">Il cervello della casa: legge i sensori, accende le luci, fa partire le automazioni.</p>
+                <p data-i18n="dev.lab.s2">Home Assistant legge i sensori, controlla le luci e avvia le automazioni.</p>
               </li>
               <li class="lab-step" data-on="mqtt" data-now="mqtt" data-edges="ha-mqtt">
                 <h3 data-i18n="dev.lab.s3.t">Broker MQTT</h3>
-                <p data-i18n="dev.lab.s3">Il postino. Ogni servizio pubblica e ascolta messaggi su argomenti, senza dover conoscere gli altri.</p>
+                <p data-i18n="dev.lab.s3">Il broker riceve i messaggi e li inoltra ai servizi iscritti all’argomento corrispondente.</p>
               </li>
               <li class="lab-step" data-on="d2ha" data-now="d2ha" data-edges="d2ha-mqtt">
                 <h3>d2ha</h3>
-                <p data-i18n="dev.lab.s4">Il progetto di punta di Arborae: ogni container Docker entra in Home Assistant con l’autodiscovery MQTT. Stato, risorse, avvio e stop da un’unica dashboard.</p>
+                <p data-i18n="dev.lab.s4">Con d2ha, Home Assistant rileva i container Docker via MQTT. Dalla dashboard posso controllare i consumi, avviare i container e fermarli.</p>
                 <a href="https://github.com/arborae/docker2homeassistant" target="_blank" rel="noreferrer">Repo ↗</a>
               </li>
               <li class="lab-step" data-on="pc" data-now="pc" data-edges="mqtt-pc">
                 <h3>PC-MQTT-Notifier</h3>
-                <p data-i18n="dev.lab.s5">Le notifiche della casa arrivano sul PC Windows, in sovrimpressione sopra tutto il resto.</p>
+                <p data-i18n="dev.lab.s5">Sul PC Windows vedo le notifiche di casa anche mentre uso altre applicazioni.</p>
                 <a href="https://github.com/giosci1994/PC-MQTT-Notifier" target="_blank" rel="noreferrer">Repo ↗</a>
               </li>
               <li class="lab-step" data-on="net traefik nextcloud" data-now="traefik net" data-edges="net-traefik traefik-nextcloud traefik-ha">
@@ -114,7 +103,7 @@
               </li>
               <li class="lab-step" data-on="floor" data-now="floor" data-edges="ha-floor">
                 <h3>floor3d-card</h3>
-                <p data-i18n="dev.lab.s6">La casa in 3D dentro la dashboard: ogni stanza si colora con i suoi sensori. È nella lista ufficiale di HACS.</p>
+                <p data-i18n="dev.lab.s6">Nella dashboard di Home Assistant i colori delle stanze cambiano in base ai dati dei sensori.</p>
                 <a href="https://github.com/giosci1994/floor3d-card" target="_blank" rel="noreferrer">Repo ↗</a>
               </li>
             </ol>
@@ -133,22 +122,16 @@
       <div class="section-head reveal">
         <span class="dev-kicker">// side_project_di_una_vita</span>
         <h2 data-i18n="dev.s.title">Homelab, domotica e open source</h2>
-        <p data-i18n="dev.s.lead">
-          Non sviluppatore di mestiere — appassionato vero. Un homelab completo, nato su un
-          Raspberry Pi e oggi su un mini PC Intel N150, e la voglia di risolvere problemi
-          reali con software fatto bene.
-        </p>
+        <p data-i18n="dev.s.lead">Ho iniziato con un Raspberry Pi. Oggi il mio laboratorio gira su un mini PC Intel N150, dove provo i progetti che sviluppo nel tempo libero.</p>
       </div>
 
       <div class="projects" id="projects">
-        <article class="proj org-banner reveal" style="--bg-img: url('https://repository-images.githubusercontent.com/1138617227/3a5c7aaa-40fa-42b5-b54a-8ecfa537fca4');">
+        <article class="proj org-banner reveal">
+          <figure class="mock tree" aria-hidden="true"><svg viewBox="0 0 300 150"><g fill="none" stroke="#52d9b8" stroke-width="2"><path d="M88 118V30m0 55C88 58 45 70 45 46m43 52c0-25 43-12 43-50"/><g fill="#0d312f" stroke-width="4"><circle cx="45" cy="39" r="7"/><circle cx="88" cy="24" r="7"/><circle cx="131" cy="39" r="7"/><circle cx="88" cy="121" r="7"/></g></g><text x="151" y="83" font-family="sans-serif" font-size="32" fill="#edfff8" letter-spacing="-1">Arborae</text></svg></figure>
           <div>
             <span class="p-badge green">Featured</span>
             <h3>Arborae</h3>
-            <p data-i18n="dev.p2">
-              Organizzazione open source fondata con Baldo: software pulito, modulare
-              e documentato.
-            </p>
+            <p data-i18n="dev.p2">Ho fondato Arborae con Baldo per sviluppare e documentare insieme progetti open source.</p>
           </div>
           <div class="proj-links">
             <a class="dev-btn solid" href="https://arborae.github.io/" target="_blank" rel="noreferrer" data-i18n="dev.site">Sito</a>
@@ -156,14 +139,12 @@
           </div>
         </article>
 
-        <article class="proj reveal" style="--bg-img: url('https://repository-images.githubusercontent.com/1100962339/27733d83-311e-43c6-b649-0aee4e047c6d');">
+        <article class="proj reveal">
+          <figure class="mock docker"><button type="button" class="mock-control" aria-pressed="false" hidden><span class="it">Simula il riavvio di MQTT</span><span class="en">Simulate an MQTT restart</span></button><div class="device laptop"><svg aria-hidden="true" viewBox="0 0 300 174" fill="currentColor" font-family="monospace"><text x="19" y="33" font-size="19">d2ha</text><path d="M21 47H277" stroke="#285071"/><g transform="translate(21 53)"><circle cx="6" cy="10" r="4" fill="#53edbc"/><text x="20" y="14" font-size="12">mqtt</text><rect x="162" y="6" width="93" height="7" rx="3" fill="#203849"/><rect x="162" y="6" width="44" height="7" rx="3" fill="#4fcde5"/></g><g transform="translate(21 82)"><circle cx="6" cy="10" r="4" fill="#53edbc"/><text x="20" y="14" font-size="12">nextcloud</text><rect x="162" y="6" width="93" height="7" rx="3" fill="#203849"/><rect x="162" y="6" width="78" height="7" rx="3" fill="#4fcde5"/></g><g transform="translate(21 111)"><circle cx="6" cy="10" r="4" fill="#53edbc"/><text x="20" y="14" font-size="12">pi-hole</text><rect x="162" y="6" width="93" height="7" rx="3" fill="#203849"/><rect x="162" y="6" width="32" height="7" rx="3" fill="#4fcde5"/></g><g transform="translate(21 140)"><circle cx="6" cy="10" r="4" fill="#53edbc"/><text x="20" y="14" font-size="12">traefik</text><rect x="162" y="6" width="93" height="7" rx="3" fill="#203849"/><rect x="162" y="6" width="55" height="7" rx="3" fill="#4fcde5"/></g></svg></div></figure>
           <div>
             <span class="p-badge green">Docker / HA</span>
             <h3>d2ha — Docker to Home Assistant</h3>
-            <p data-i18n="dev.p1">
-              Monitoraggio e controllo dei container Docker con web UI moderna e
-              autodiscovery MQTT per Home Assistant. Il progetto di punta di Arborae.
-            </p>
+            <p data-i18n="dev.p1">Con d2ha controllo i container Docker dal browser e li collego a Home Assistant tramite MQTT Discovery. È il progetto principale di Arborae.</p>
           </div>
           <div class="proj-links">
             <a class="dev-btn solid" href="https://arborae.github.io/docker2homeassistant/" target="_blank"
@@ -173,14 +154,12 @@
           </div>
         </article>
 
-        <article class="proj reveal" style="--bg-img: url('https://repository-images.githubusercontent.com/1297649390/4031c2f2-2958-484b-9c2d-fd8a601e4862');">
+        <article class="proj reveal">
+          <figure class="mock phone"><button type="button" class="mock-control" aria-pressed="false" hidden><span class="it">Cambia schermata di esempio</span><span class="en">Switch example screen</span></button><div class="device "><svg aria-hidden="true" viewBox="0 0 110 212" fill="currentColor" font-family="monospace"><rect width="110" height="212" fill="#25273f"/><text x="12" y="38" font-size="13">GymMaster</text><rect x="12" y="135" width="9" height="20" rx="4" fill="#b9a2ff"/><rect x="25" y="121" width="9" height="34" rx="4" fill="#b9a2ff"/><rect x="38" y="123" width="9" height="32" rx="4" fill="#b9a2ff"/><rect x="51" y="103" width="9" height="52" rx="4" fill="#b9a2ff"/><rect x="64" y="108" width="9" height="47" rx="4" fill="#b9a2ff"/><rect x="77" y="73" width="9" height="82" rx="4" fill="#b9a2ff"/><rect x="90" y="81" width="9" height="74" rx="4" fill="#b9a2ff"/></svg></div><div class="device "><svg aria-hidden="true" viewBox="0 0 110 212" fill="currentColor" font-family="monospace"><text x="15" y="38" font-size="11">GymMaster</text><g stroke-width="8" fill="none"><circle cx="55" cy="100" r="37" stroke="#374257"/><circle cx="55" cy="100" r="37" stroke="#74efdb" stroke-dasharray="160 240"/></g><path d="M38 99h35m-7-10v20M45 89v20m-5-17v14m31-14v14" stroke="#fff" stroke-width="3"/><rect x="21" y="165" width="68" height="11" rx="5" fill="#74efdb"/></svg></div></figure>
           <div>
             <span class="p-badge green">Full-Stack / Bot</span>
             <h3>GymMaster</h3>
-            <p data-i18n="dev.gym">
-              Piattaforma a microservizi self-hosted per la gestione della palestra: Web Dashboard
-              PWA, Bot Telegram, assistente AI e scraper automatico (PolyForm Noncommercial 1.0.0).
-            </p>
+            <p data-i18n="dev.gym">Una piattaforma per gestire la palestra sul proprio server, con app web, bot Telegram, assistente IA e raccolta automatica dei dati. Licenza PolyForm Noncommercial 1.0.0.</p>
           </div>
           <div class="proj-links">
             <a class="dev-btn solid" href="https://giosci1994.github.io/webapp-palestra/" target="_blank"
@@ -190,14 +169,12 @@
           </div>
         </article>
 
-        <article class="proj reveal" style="--bg-img: url('https://repository-images.githubusercontent.com/1397524388/c6c4d335-3ca6-401f-a875-3b1dfe59b289');">
+        <article class="proj reveal">
+          <figure class="mock twin"><button type="button" class="mock-control" aria-pressed="false" hidden><span class="it">Accendi le luci di esempio</span><span class="en">Toggle sample lights</span></button><div class="device "><svg aria-hidden="true" viewBox="0 0 280 191" fill="currentColor" font-family="monospace"><text x="15" y="25" font-size="13">Floor3d</text><g stroke="#86ffd8" stroke-linejoin="round" fill="#17463e" stroke-width="1.5"><path d="M31 110 140 52 249 110 140 168Z"/><path d="M31 110V83L140 25V52Z M140 25 249 83V110L140 52Z M85 139V112L194 54V81Z M86 54 195 112V139L86 81Z" fill="#2f726a"/><path d="M48 109 86 89 123 109 86 130Z" fill="#ffb965" stroke="#ffe0a2"/><path class="signal" d="M86 109 140 81 194 109 140 137Z" stroke-width="3" fill="none"/></g></svg></div></figure>
           <div>
             <span class="p-badge green">Home Assistant</span>
             <h3>Floor3d Card</h3>
-            <p data-i18n="dev.floor3d">
-              Fork potenziato di floor3d-card per Home Assistant: Digital Twin 3D con three.js 0.186
-              e Lit 3, luce solare e ombre, colori di stato, tracker persone e animazioni.
-            </p>
+            <p data-i18n="dev.floor3d">La mia versione di floor3d-card per Home Assistant mostra la casa in 3D con luce solare, ombre, animazioni e colori che cambiano al variare dei sensori.</p>
           </div>
           <div class="proj-links">
             <a class="dev-btn solid" href="https://giosci1994.github.io/floor3d-card/" target="_blank"
@@ -213,9 +190,7 @@
       <div class="section-head reveal">
         <span class="dev-kicker">// altri_progetti</span>
         <h2 data-i18n="dev.more.title">Altri progetti</h2>
-        <p data-i18n="dev.more.lead">
-          Repository pubblici caricati automaticamente da GitHub con il topic showcase.
-        </p>
+        <p data-i18n="dev.more.lead">Qui trovi i miei repository pubblici contrassegnati con il tag showcase su GitHub.</p>
       </div>
 
       <div id="projects-filters" class="filter-bar" role="group" aria-label="Filtra gli altri progetti per categoria"
@@ -256,13 +231,13 @@
 
   <div class="house-toast" id="house-toast" role="status"></div>
 
-  <footer class="footer">
+  <footer class="footer" id="contatti">
     <div class="container footer-inner">
       <div class="socials">
         <a class="social" href="https://github.com/giosci1994" target="_blank" rel="noreferrer" aria-label="GitHub">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path
-              d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              d="M12 .5C5.65 .5 .5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35 .96 .1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.23 2.76.12 3.05 .74 .81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
           </svg>
         </a>
         <a class="social" href="https://www.linkedin.com/in/giovannilacascia/" target="_blank" rel="noreferrer"
@@ -279,7 +254,7 @@
               d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z" />
           </svg>
         </a>
-        <a class="social" href="mailto:giovanni.lacascia@outlook.com" aria-label="Email">
+        <!-- Public contact · controllo-dati: ok --><a class="social" href="mailto:giovanni.lacascia@outlook.com" aria-label="Email">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path fill-rule="evenodd"
               d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm.8 2v.3l8.2 5.6 8.2-5.6V7H3.8Zm16.4 2.7-7.6 5.2a1 1 0 0 1-1.2 0L3.8 9.7V17h16.4V9.7Z" />
@@ -296,15 +271,14 @@
   <script src="assets/dev-hero.js"></script>
   <script src="assets/dev-lab.js"></script>
   <script src="assets/dev-3d.js"></script>
+  <script src="assets/lab.js"></script>
   <script src="assets/dev-projects.js"></script>
   <script src="assets/projects.js"></script>
   <script src="assets/dev-stats.js"></script>
   <script src="assets/dev-terminal.js"></script>
-  <!-- Animazioni facoltative (motion.dev): la pagina funziona uguale senza -->
-  <script src="https://cdn.jsdelivr.net/npm/motion@14.10.1/dist/motion.js"
-    integrity="sha384-lnXs/o2QVHbH7aNA9JGkcMdW38AWVgMHWWrPU/fGgHi+eRj2j0a8va/1nlijpjHX" crossorigin="anonymous"
-    onerror="document.documentElement.classList.remove('motion-ready')"></script>
-  <script src="assets/reveal.js"></script>
+
+<script src="edition.js"></script>
+<script src="finitura.js"></script>
 </body>
 
 </html>

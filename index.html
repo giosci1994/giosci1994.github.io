@@ -6,29 +6,28 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#070b0a" />
   <meta name="description"
-    content="Giovanni La Cascia — Chef & IT enthusiast. Fine dining italiano di giorno, homelab e automazioni di notte." />
+    content="Giovanni La Cascia, chef a Copenaghen con la passione per la domotica e il software open source." />
   <title>Giovanni La Cascia — Chef & Dev</title>
 
   <!-- Open Graph -->
   <meta property="og:title" content="Giovanni La Cascia — Chef & Dev" />
-  <meta property="og:description" content="Fine dining italiano di giorno, homelab e automazioni di notte." />
+  <meta property="og:description" content="Giovanni La Cascia, chef a Copenaghen con la passione per la domotica e il software open source." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://giosci1994.github.io/" />
   <meta property="og:image" content="https://giosci1994.github.io/assets/social-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="preload" as="image" href="assets/piatti/14.webp" fetchpriority="high">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
-    rel="stylesheet">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="edition.css">
+  <link rel="stylesheet" href="finitura.css">
 </head>
 
 <body data-page="home">
   <header class="topbar">
-    <span class="name">Giovanni La Cascia</span>
+    <div class="identity"><h1 class="name">Giovanni La Cascia</h1><span>Copenhagen, DK</span></div>
     <div class="lang-switch" role="group" aria-label="Language">
       <button id="lang-it" class="active" aria-label="Italiano">IT</button>
       <button id="lang-en" aria-label="English">EN</button>
@@ -38,44 +37,28 @@
   <!-- Chooser: due anime, due pagine -->
   <section class="split" id="top">
     <a class="side side-chef" href="chef.html" aria-label="Chef — il percorso in cucina">
-      <div class="side-inner">
-        <span class="side-name-mobile">Giovanni La Cascia</span>
-        <img class="portrait" src="assets/giovanni-chef.webp" alt="" width="168" height="168" />
+      <div class="art" aria-hidden="true"><div class="steam"><i></i><i></i><i></i><i></i></div></div><div class="side-inner">
         <span class="side-kicker" data-i18n="chef.kicker">di giorno</span>
         <h2 data-i18n="chef.title">Chef</h2>
-        <p class="tagline" data-i18n="chef.tagline">
-          Fine dining italiano, pasta fresca fatta a mano e griglia a carbone.
-          Da Roma a Copenhagen, passando per Firenze e la Sicilia.
-        </p>
-        <span class="side-btn" data-i18n="chef.cta">Il percorso in cucina</span>
+        <p class="tagline"><span class="it">Cerco lavoro come chef a Copenaghen. Pasta fresca e griglia a carbone.</span><span class="en">Looking for a chef position in Copenhagen. Handmade pasta and charcoal grilling.</span></p>
+        <span class="side-btn" data-i18n="chef.cta">Il mio percorso</span>
       </div>
     </a>
 
     <a class="side side-dev" href="dev.html" aria-label="Dev — homelab e progetti open source">
-      <div class="side-inner">
-        <span class="side-name-mobile">Giovanni La Cascia</span>
-        <img class="portrait" src="assets/giovanni-dev.webp" alt="" width="168" height="168" />
-        <span class="side-kicker" data-i18n="dev.kicker">// di notte</span>
+      <div class="art" aria-hidden="true"><div class="scan"></div></div><div class="side-inner">
+        <span class="side-kicker"><span class="it">Di notte</span><span class="en">By night</span></span>
         <h2 data-i18n="dev.title">Dev</h2>
-        <p class="tagline" data-i18n="dev.tagline">
-          IT enthusiast · Homelab &amp; Automation. Container, domotica e
-          software open source nati da problemi veri di casa.
-        </p>
-        <span class="side-btn" data-i18n="dev.cta">./progetti</span>
+        <p class="tagline"><span class="it">Domotica, homelab e software open source. I progetti che uso a casa.</span><span class="en">My homelab, home automation and open-source projects.</span></p>
+        <span class="side-btn"><span class="it">Esplora i progetti</span><span class="en">Explore projects</span></span>
       </div>
     </a>
 
-    <div class="hero-center" aria-hidden="true">
-      <div class="amp"><span>&amp;</span></div>
-    </div>
-
-    <div class="hero-name" aria-hidden="true">
-      <span class="full">Giovanni La Cascia</span>
-      <span class="sub" data-i18n="hero.sub">chef di professione · dev per passione</span>
-    </div>
   </section>
 
   <script src="assets/i18n.js"></script>
+<script src="edition.js"></script>
+<script src="finitura.js"></script>
 </body>
 
 </html>

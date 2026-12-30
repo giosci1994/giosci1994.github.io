@@ -16,28 +16,34 @@
     const img = box.querySelector('.lb-img');
     const count = box.querySelector('.lb-count');
     let current = 0;
+    let visible = [];
     let swiped = false;
     let x0 = null;
+    let y0 = null;
 
     const thumb = n => links[n].querySelector('img');
 
     function show(n) {
-      current = (n + links.length) % links.length;
-      const th = thumb(current);
-      img.src = links[current].getAttribute('href');
+      current = (n + visible.length) % visible.length;
+      const original = visible[current];
+      const th = thumb(original);
+      img.src = links[original].getAttribute('href');
       img.alt = th.alt;
       img.width = th.getAttribute('width');
       img.height = th.getAttribute('height');
-      count.textContent = (current + 1) + ' / ' + links.length;
+      count.dataset.original = original;
+      count.textContent = (current + 1) + ' / ' + visible.length;
       // le vicine si scaricano in anticipo, così lo scorrimento non resta vuoto
       [current + 1, current - 1].forEach(k => {
         const near = new Image();
-        near.src = links[(k + links.length) % links.length].getAttribute('href');
+        near.src = links[visible[(k + visible.length) % visible.length]].getAttribute('href');
       });
     }
 
     function open(n) {
-      show(n);
+      visible = links.flatMap((link, index) => link.closest('li').hidden ? [] : [index]);
+      if (!visible.includes(n)) return;
+      show(visible.indexOf(n));
       document.documentElement.classList.add('lb-open');
       box.showModal();
     }
@@ -59,23 +65,30 @@
     });
 
     box.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+      if (e.key === 'Home') { e.preventDefault(); show(0); }
+      else if (e.key === 'End') { e.preventDefault(); show(visible.length - 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
     });
 
     // scorrimento col dito
-    box.addEventListener('pointerdown', e => { x0 = e.pointerType === 'mouse' ? null : e.clientX; });
+    box.addEventListener('pointerdown', e => {
+      swiped = false;
+      x0 = e.pointerType === 'mouse' || !e.isPrimary || e.target.closest('button') ? null : e.clientX;
+      y0 = e.clientY;
+    });
+    box.addEventListener('pointercancel', () => { x0 = null; });
     box.addEventListener('pointerup', e => {
       if (x0 === null) return;
       const dx = e.clientX - x0;
       x0 = null;
-      if (Math.abs(dx) > 48) { swiped = true; show(current + (dx < 0 ? 1 : -1)); }
+      if (Math.abs(dx) > Math.max(42, Math.abs(e.clientY - y0) * 1.4)) { swiped = true; show(current + (dx < 0 ? 1 : -1)); }
     });
 
     box.addEventListener('close', () => {
       document.documentElement.classList.remove('lb-open');
       // torna alla foto su cui si era arrivati, portandola in vista se serve
-      links[current].focus();
+      links[visible[current]].focus();
     });
   }
 
@@ -87,7 +100,7 @@
     const btn = fig.querySelector('.clip-toggle');
     if (!video || !btn) return;
     // con "riduci movimento" non partono da soli
-    let held = reduce.matches;
+    let held = reduce.matches || !!navigator.connection?.saveData;
     let inView = false;
 
     function sync() {
@@ -116,7 +129,7 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(entries => {
         entries.forEach(entry => {
-          inView = entry.isIntersecting;
+          inView = entry.isIntersecting && entry.intersectionRatio >= .5;
           if (inView && !held) play();
           else if (!inView && !video.paused) video.pause();
         });

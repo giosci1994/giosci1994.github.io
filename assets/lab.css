@@ -1,0 +1,54 @@
+/* Copertine vettoriali locali. Gli schermi illustrano le funzioni dei progetti. */
+.dev-zone .dev-projects .section-head h2,
+.dev-zone .lab-intro h2 { font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.043em;line-height:1.04;text-wrap:balance }
+#projects { gap:22px;grid-template-columns:repeat(3,minmax(0,1fr)) }
+#projects .proj { border-radius:20px;min-width:0 }
+#projects .proj:before { display:none }
+#projects .proj h3 { font:600 clamp(1.13rem,1.5vw,1.4rem)/1.22 var(--font-sans,sans-serif);letter-spacing:-.035em }
+#projects .proj p { line-height:1.65 }
+.mock { --spot:#22677d;position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 56% 90%,var(--spot),transparent 80%),#061624;
+  aspect-ratio:1.65;margin:-20px -22px 24px;color:#e5fff9;container-type:inline-size }
+.mock:before {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#ffffff0e 1px,transparent 1px),linear-gradient(#ffffff0e 1px,transparent 1px);background-size:8cqw 8cqw;z-index:-1}
+.mock svg {display:block;width:100%;height:auto}
+.mock .device {background:#0b1521;width:69%;border:1.4cqw solid #04080c;outline:1px solid #788a95;
+ border-radius:2.4cqw;box-shadow:0 6cqw 9cqw #0008;transform:perspective(1000px) rotateY(-12deg) rotateZ(-4deg);position:relative}
+.mock .laptop:after {content:'';position:absolute;bottom:-3cqw;height:2cqw;left:-10%;width:120%;border-radius:0 0 3cqw 3cqw;background:linear-gradient(90deg,#79939f,#eaf1f5 35%,#9fb5bd 42% 58%,#eaf1f5 65%,#79939f)}
+.mock.phone {--spot:#525899}
+.phone .device {border-radius:5cqw;width:26%;transform:rotate(9deg);overflow:hidden}
+.phone .device:first-child {position:absolute;left:25%;transform:rotate(-10deg) translateY(3%)}
+.phone .device:last-child {left:12%;top:-2%}
+.mock.twin {--spot:#137d6c}
+.twin .device {transform:perspective(1000px) rotateY(12deg) rotateZ(4deg);border-radius:3cqw;width:65%}
+.org-banner .mock {width:39%;margin:-20px 0 -22px -22px;--spot:#18564e;align-self:stretch;aspect-ratio:auto;min-height:188px}
+.org-banner .mock svg {width:84%}
+@media (prefers-reduced-motion:no-preference) {
+ .mock .device { transition:translate .5s ease }
+ .proj:is(:hover,:focus-within) .device { translate:0 -1.5cqw }
+ .mock .signal { stroke-dasharray:6 22; animation:signal 4s linear infinite }
+ @keyframes signal { to { stroke-dashoffset:-84 } }
+}
+@media (max-width:950px) {
+ #projects {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #projects .org-banner {grid-column:auto;align-items:stretch;flex-direction:column;gap:0}
+ #projects .org-banner .mock {margin:-20px -22px 24px;width:auto;aspect-ratio:1.65;min-height:0}
+ #projects .org-banner .proj-links {margin-top:auto;padding-top:16px}
+}
+@media(max-width:600px){ #projects {grid-template-columns:minmax(0,1fr)} }
+.mock .mock-control[hidden] {display:none}
+.mock-control {position:absolute;inset:0;cursor:pointer;background:none;border:0;z-index:3}
+.mock-control:focus-visible {outline:3px solid #86ffe0;outline-offset:-4px}
+.mock-control span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mock-control:after {content:'＋';color:#edfff9;font:18px/30px system-ui;position:absolute;right:9px;bottom:9px;
+ width:30px;height:30px;border-radius:50%;background:#102831df;border:1px solid #8ad1c697}
+.mock-control[aria-pressed=true]:after {content:'−';background:#99ebcc;color:#163a4d}
+.mock.docker.demo-on svg g:first-of-type :is(circle,rect:last-of-type){fill:#ffb140}
+.mock.docker.demo-on svg g:first-of-type rect:last-of-type{transform:translateX(140px) scaleX(.14)}
+.mock.phone .device:first-of-type{position:absolute;left:25%;transform:rotate(-10deg) translateY(3%)}
+.mock.phone.demo-on .device:first-of-type{z-index:1;transform:rotate(-3deg) translate(24%,-3%)}
+.mock.phone.demo-on .device:last-child{transform:rotate(14deg) translate(19%,5%)}
+.mock.twin.demo-on svg path:nth-child(3){fill:#2f726a;stroke:#86ffd8}
+.mock.twin.demo-on svg path:first-child{fill:#e2a04b}
+@media(prefers-reduced-motion:no-preference) {
+ .mock .device,.mock svg path,.mock svg rect {transition:translate .5s ease, transform .55s ease,fill .4s}
+}

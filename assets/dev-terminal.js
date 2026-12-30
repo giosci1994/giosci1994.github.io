@@ -189,7 +189,7 @@
     neofetch,
     whoami: () => T().whoami.map((l, i) => [i ? 'muted' : '', l]),
     contatti: () => [
-      ['', 'email     giovanni.lacascia@outlook.com'],
+      ['', 'email     giovanni.lacascia@outlook.com'], // Public contact · controllo-dati: ok
       ['', 'github    github.com/giosci1994'],
       ['', 'linkedin  linkedin.com/in/giovannilacascia'],
       ['', 'instagram instagram.com/giovannilacascia']

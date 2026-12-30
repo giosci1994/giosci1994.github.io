@@ -36,7 +36,8 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
   // Raccoglie i pezzi fermi in poche mesh, così il telefono non fatica
-  const bucket = { matte: [], gloss: [] }, outline = [];
+  const compact = canvas.clientWidth <= 760;
+  const bucket = { matte: [], gloss: [], wood: [] }, outline = [];
   function put(geo, color, x, y, z, o = {}) {
     let g = geo.index ? geo.toNonIndexed() : geo;
     if (o.rx) g.rotateX(o.rx); if (o.ry) g.rotateY(o.ry); if (o.rz) g.rotateZ(o.rz);
@@ -44,19 +45,19 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
     const c = new T.Color(color), n = g.attributes.position.count, a = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; }
     g.setAttribute('color', new T.BufferAttribute(a, 3));
-    bucket[o.gloss ? 'gloss' : 'matte'].push(g);
+    bucket[o.wood ? 'wood' : o.gloss ? 'gloss' : 'matte'].push(g);
     if (o.line) outline.push(new T.EdgesGeometry(new T.BoxGeometry(...o.line)).translate(x, y, z));
   }
   // y = base del pezzo
   function box(color, x, y, z, w, h, d, r = 0.03, o = {}) {
-    const g = r ? new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.1, h / 2.1, d / 2.1)) : new T.BoxGeometry(w, h, d);
+    const g = r ? new RoundedBoxGeometry(w, h, d, compact || r <= .02 ? 1 : 2, Math.min(r, w / 2.1, h / 2.1, d / 2.1)) : new T.BoxGeometry(w, h, d);
     put(g, color, x, y + h / 2, z, o.edge ? { ...o, line: [w, h, d] } : o);
   }
-  const cyl = (color, x, y, z, r1, r2, h, o = {}) => put(new T.CylinderGeometry(r1, r2, h, 24), color, x, y + h / 2, z, o);
+  const cyl = (color, x, y, z, r1, r2, h, o = {}) => put(new T.CylinderGeometry(r1, r2, h, compact && r1<.15 ? 12 : 24), color, x, y + h / 2, z, o);
   const E = { edge: 1 };
 
   /* ---------- casa ---------- */
-  const WALL = '#93a8a2', LOW = 0.95, HI = 2.7;
+  const WALL = '#c4ccc2', LOW = 0.95, HI = 2.7;
   box('#1a2422', 0, -0.42, 0, 10.7, 0.4, 7.7, 0.12, E);
   box('#22302d', 0, -0.62, 0, 10.2, 0.2, 7.2, 0.08);
   // pavimenti: cucina a piastrelle, il resto a doghe
@@ -65,7 +66,7 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
   const planks = (x0, x1, z0, z1, tones) => {
     for (let z = z0 + 0.12; z < z1; z += 0.24) for (let x = x0 - rnd() * 1.2; x < x1; x += 1.5) {
       const a = Math.max(x, x0), b = Math.min(x + 1.485, x1); if (b - a < 0.05) continue;
-      box(tones[Math.floor(rnd() * tones.length)], (a + b) / 2, -0.02, z, b - a, 0.03, 0.228, 0);
+      box(tones[Math.floor(rnd() * tones.length)], (a + b) / 2, -0.02, z, b - a, 0.03, 0.228, 0, {wood:true});
     }
   };
   planks(-0.85, 5, -3.5, 0, ['#6b4f3a', '#745640', '#624733']);
@@ -134,21 +135,195 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
   box('#8b6442', 4.45, 0, 0.72, 0.5, 0.46, 0.46, 0.03, E); cyl('#d9a95e', 4.45, 0.46, 0.72, 0.05, 0.08, 0.18);
   box('#5b4431', 2.3, 0, 0.36, 1.5, 1.05, 0.5, 0.03, E); for (let i = 0; i < 3; i++) box('#6d5440', 2.3, 0.06 + i * 0.33, 0.62, 1.4, 0.3, 0.03, 0.01);
 
+  // Arredi in scala. Geometrie fisse aggregate con il resto della stanza.
+  const ledStrips = [];
+  function strip(x,y,z,w,h,d,shade) {
+    const g = new T.BoxGeometry(w,h,d).toNonIndexed().translate(x,y,z);
+    const c = new T.Color(shade);
+    const a = new T.BufferAttribute(new Float32Array(g.attributes.position.count * 3),3);
+    for(let i=0;i<a.count;i++) a.setXYZ(i,c.r,c.g,c.b);
+    g.setAttribute('color',a);
+    ledStrips.push(g);
+  }
+  // Sottobase sospesa e battiscopa.
+  strip(0,-.432,0,10.24,.019,7.24,'#36968a');
+  box('#88624a',0,.02,-3.472,10,.095,.032,0);
+  box('#88624a',-4.98,.02,0,.03,.095,7,0);
+  // Pannello fonoassorbente e profili in ottone dietro la scrivania.
+  box('#1c2429',2.03,0,-3.47,5.86,2.69,.035,0);
+  for(let n=0;n<49;n++){
+    box(n%3===0?'#976a46':'#785339',-.83+n*.119,.07,-3.425,.078,2.62,.052,0);
+  }
+  strip(2.04,2.61,-3.385,5.76,.022,.024,'#ffd3a0');
+  strip(.5,.8,-3.385,2,.014,.024,'#63ceff');
+  strip(3.35,.8,-3.385,2.98,.014,.024,'#88fce9');
+  // Mensole, riviste e ceramiche.
+  function books(x,y,z,count){
+    const tones=['#39656b','#ca703f','#e3c194','#5b7771','#a14531','#99643e'];
+    for(let n=0;n<count;n++){
+      const h=.24+rnd()*.12;
+      box(tones[n%6],x+n*.069,y,z,.063,h,.19,0);
+      box('#dfc397',x+n*.069,y+h*.68,z+.096,.05,.011,.003,0);
+    }
+  }
+  box('#273733',.32,2.19,-3.28,1.97,.055,.32,.01);
+  books(-.54,2.245,-3.26,7);
+  box('#be8852',2.28,1.08,.32,1.58,.045,.58,.012);
+  books(1.69,1.125,.36,5);
+  // Foglie, terriccio e vasi in gres.
+  function plant(x,y,z,scale,col){
+    const h=.31*scale;
+    cyl(col,x,y,z,.225*scale,.16*scale,h);
+    cyl('#312821',x,y+h,z,.207*scale,.203*scale,.012);
+    for(let n=0;n<11;n++){
+      const a=n*2.4, l=.17+.16*rnd(), offset=.15*n/11;
+      const geo=new T.SphereGeometry(1,7,5).scale(.077*scale,l*scale,.033*scale)
+        .rotateZ(-.22-.92*n/11).rotateY(a);
+      put(geo,['#488364','#256d53','#71a865'][n%3],x+offset*scale*Math.cos(a),
+          y+h+(.21-.011*n)*scale,z-offset*scale*Math.sin(a));
+    }
+  }
+  plant(.98,2.245,-3.25,.51,'#e5e3d1');
+  plant(2.9,1.125,.31,.64,'#c57648');
+  plant(-4.33,.012,3.16,1.3,'#ebd3a6');
+  plant(-1.76,.93,-3.12,.62,'#d7a47f');
+  plant(1.84,.012,-.57,.96,'#ce8662');
+  // Porte e contatti dorati della scheda di sviluppo accanto al mini PC.
+  for(let n=0;n<11;n++){
+    box('#e4bf64',4.246+n*.023,.848,-2.985,.009,.031,.009,0,{gloss:1});
+  }
+  for(const z of [-2.8,-2.93]){
+    box('#102228',4.648,.83,z,.009,.054,.072,0);
+    box('#268896',4.655,.857,z,.01,.011,.061,0);
+  }
+  for(const x of [4.23,4.6])for(const z of [-2.73,-2.966]){
+    cyl('#b49b69',x,.821,z,.018,.018,.004,{gloss:1});
+  }
+  // Casse acustiche e tastiera.
+  for(const x of [-.35,1.36]){
+    box('#141c20',x,.805,-3.15,.18,.3,.2,.018);
+    for(const [yy,r] of [[.895,.06],[1.038,.036]]){
+      put(new T.CylinderGeometry(r,r,.017,16),'#a8926e',x,yy,-3.047,{rx:Math.PI/2});
+      put(new T.CylinderGeometry(r*.81,r*.81,.017,16),'#172323',x,yy,-3.038,{rx:Math.PI/2});
+    }
+  }
+  box('#173031',.56,.801,-2.81,1.23,.006,.39,0);
+  for(let row=0;row<4;row++)for(let col=0;col<13;col++){
+    box(row===3 && col===12?'#db8156':'#465054',.15+.045*col,.826,-2.85+.046*row,.039,.006,.036,0);
+  }
+  // Poltrona con braccioli.
+  for(const x of [-.48,.18]){
+    box('#171f22',x,.37,-2,.036,.33,.06,0);
+    box('#905737',x,.7,-2,.068,.046,.33,.015);
+  }
+  // Veneziane e tende.
+  for(const z of [-1.12,1.27])for(let n=0;n<5;n++){
+    box(n%2?'#918877':'#d7c6a9',-4.89+n%2*.035,.1,z+n*.079,.093,2.32,.08,.008);
+  }
+  for(let n=0;n<4;n++)box('#d8cabc',-2.35,2.11-.073*n,-3.48,1.11,.018,.1,0);
+  // Piastrelle smaltate e mensola delle spezie.
+  for(let j=0;j<3;j++)for(let n=0;n<9;n++){
+    box((j+n)%3?'#3d8176':'#5c9985',-4.68+n*.19,.965+j*.145,-3.473,.181,.137,.03,0,{gloss:1});
+  }
+  box('#a06f45',-3.78,1.46,-3.395,1.54,.04,.16,0);
+  for(let n=0;n<6;n++){
+    const x=-4.38+.139*n;
+    cyl(n%2?'#a56231':'#ddd6b3',x,1.5,-3.38,.05,.055,.132);
+    cyl('#c08d53',x,1.632,-3.38,.053,.053,.026,{gloss:1});
+  }
+  strip(-3.76,1.89,-3.06,.83,.021,.12,'#ffc68c');
+  // Ottone spazzolato e dessert.
+  cyl('#c78741',-2.3,1.974,-1.35,.078,.36,.225,{gloss:1});
+  cyl('#b57335',-2.3,2.199,-1.35,.04,.04,.095,{gloss:1});
+  for(const x of [-2.82,-2.27,-1.67])box('#c7beb0',x,.914,-1.35,.028,.012,.27,0,{gloss:1});
+  for(let i=0;i<5;i++){
+    const a=i*Math.PI*.4;
+    put(new T.SphereGeometry(.044,8,7),i%2?'#b83621':'#f39b45',-2.55+.078*Math.cos(a),.969,-1.35+.078*Math.sin(a));
+  }
+  // Legno e tessuti.
+  for(let i=0;i<13;i++)box('#bc895e',4.538,.21,1.213+i*.148,.058,.79,.119,.012);
+  box('#b75d38',2.38,.538,2.1,.38,.037,1.9,.016);
+  for(const x of [2.235,2.275,2.493,2.533])box('#ffd093',x,.576,2.1,.013,.004,1.87,0);
+  for(const z of [1.32,1.64,1.96,2.28,2.6,2.92])box('#2b7569',3.015,.54,z,1.14,.005,.012,0);
+  for(const [x,z,r] of [[-1.42,2.13,.42],[-1.42,1.28,.29],[-2.63,1.73,.46]]){
+    cyl('#bfa572',x,.033,z,r,r,.003);
+    cyl('#3b746c',x,.036,z,r-.028,r-.028,.002);
+  }
+  for(const z of [.96,2.63])box('#f5d6a9',-4.03,.557,z,.25,.35,.32,.096,{rz:-.28});
+  // Stampa in soggiorno.
+  box('#ad7e44',-4.97,1.12,2.54,.075,1.24,1.28,.02);
+  box('#ead8ad',-4.922,1.16,2.54,.029,1.16,1.19,0);
+  put(new T.CylinderGeometry(.285,.285,.018,32),'#cd633e',-4.9,1.89,2.54,{rz:Math.PI/2});
+  for(let i=0;i<4;i++)box('#204d48',-4.89,1.27+i*.074,2.54,.018,.022,.95-i*.105,0);
+  const ledTrim=new T.Mesh(mergeGeometries(ledStrips),new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}));
+  scene.add(ledTrim);
+
+  // Venature procedurali in un'unica texture, condivisa da tutte le doghe.
+  const oak = tex(512, 96, (g,w,h) => {
+    g.fillStyle = '#f4e9df'; g.fillRect(0,0,w,h);
+    for(let i=0;i<180;i++){
+      const y = rnd()*h;
+      g.strokeStyle = i%3 ? 'rgba(80,41,20,.11)' : 'rgba(255,255,255,.52)';
+      g.lineWidth = rnd()*.8+.2;
+      g.beginPath(); g.moveTo(0,y);
+      g.bezierCurveTo(150,y+8*rnd(),260,y-6*rnd(),w,y+2); g.stroke();
+    }
+  });
+  const parquet = new T.Mesh(mergeGeometries(bucket.wood), new T.MeshStandardMaterial({
+    vertexColors:true, map:oak, roughness:0.39, metalness:0.04
+  }));
+  parquet.receiveShadow = true; scene.add(parquet);
+  // Finestra sul quartiere. Due pannelli illuminati condividono la stessa veduta.
+  const skyline = tex(512,256,(g,w,h)=>{
+    const sky = g.createLinearGradient(0,0,0,h);
+    sky.addColorStop(0,'#09162d'); sky.addColorStop(.7,'#3f6b8c'); sky.addColorStop(1,'#e39768');
+    g.fillStyle=sky; g.fillRect(0,0,w,h);
+    for(let i=0;i<68;i++){g.fillStyle='rgba(190,230,255,.6)'; g.fillRect(w*rnd(),h*rnd(),1.7,1.7);}
+    for(let layer=0;layer<2;layer++)for(let x=0;x<w;){
+      const size=28+Math.floor(rnd()*48),top=90+layer*55+rnd()*72;
+      g.fillStyle=layer?'#0c1825':'#253953';g.fillRect(x,top,size,h);
+      g.beginPath();g.moveTo(x,top);g.lineTo(x+size/2,top-size*.52);g.lineTo(x+size,top);g.fill();
+      for(let j=x+6;j<x+size-5;j+=11)for(let y=top+10;y<h;y+=15){
+        g.fillStyle=rnd()>.72?'#f5b475':'#27394b';g.fillRect(j,y,5,8);
+      }
+      x+=size;
+    }
+  });
+  const glass=new T.MeshBasicMaterial({map:skyline,toneMapped:false,side:T.DoubleSide});
+  for(const [x,y,z,w,h,angle] of [[-2.35,1.675,-3.6,1.1,1.06,0],[-5.1,1.475,.2,2.9,1.56,Math.PI/2]]){
+    const pane=new T.Mesh(new T.PlaneGeometry(w,h),glass);
+    pane.position.set(x,y,z);pane.rotation.y=angle;scene.add(pane);
+  }
   const matte = new T.Mesh(mergeGeometries(bucket.matte), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.82 }));
   const gloss = new T.Mesh(mergeGeometries(bucket.gloss), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.25 }));
   for (const m of [matte, gloss]) { m.castShadow = m.receiveShadow = true; scene.add(m); }
+  for(const parts of Object.values(bucket)) parts.length = 0;
   const lines = new T.LineSegments(mergeGeometries(outline), new T.LineBasicMaterial({ color: '#34d399', transparent: true, opacity: 0, depthWrite: false }));
-  scene.add(lines);
+  scene.add(lines); outline.length=0;
 
   /* ---------- luce ---------- */
   const glowTex = tex(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,.42)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
   const glow = (color, size, p) => { const m = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); m.scale.setScalar(size); m.position.copy(p); scene.add(m); return m; };
   const hemi = new T.HemisphereLight('#7fb8c4', '#0a1412', 0.55); scene.add(hemi);
   const moon = new T.DirectionalLight('#a9d4e6', 1.5); moon.position.set(-7, 11, 7); moon.castShadow = true;
-  moon.shadow.mapSize.set(2048, 2048); Object.assign(moon.shadow.camera, { left: -8, right: 8, top: 7, bottom: -7, near: 1, far: 32 }); moon.shadow.bias = -0.0006; moon.shadow.normalBias = 0.03; moon.shadow.radius = 4; scene.add(moon);
+  const shadowSize = compact ? 1024 : 2048;
+  moon.shadow.mapSize.set(shadowSize, shadowSize); Object.assign(moon.shadow.camera, { left: -8, right: 8, top: 7, bottom: -7, near: 1, far: 32 }); moon.shadow.bias = -0.0006; moon.shadow.normalBias = 0.03; moon.shadow.radius = 4; scene.add(moon);
+  // Ombre di contatto statiche in una sola mesh, senza passaggi di rendering aggiuntivi.
+  const contactPlanes=[];
+  for(const [x,y,z,w,d] of [
+    [-3.88,.013,-3,3.8,2],[-2.25,.013,-1.34,2.9,1.42],[3.3,.013,-2.87,4.7,1.7],
+    [-.16,.014,-2,1.64,1.41],[3.26,.013,2.1,3.72,2.83],[-3.97,.04,1.79,1.9,3.37],
+    [-2.15,.04,1.85,1.45,1.97],[.48,.81,-3,1.78,.82],[3,.792,-3,2.4,1.15],
+    [4.5,.015,-.58,1.2,1.1],[2.25,.013,.37,2.7,1.3],[-1.95,.913,-1.31,.73,.68],[-2.55,.913,-1.35,.73,.68]
+  ]) contactPlanes.push(new T.PlaneGeometry(w,d).rotateX(-Math.PI/2).translate(x,y,z));
+  const contact=new T.Mesh(mergeGeometries(contactPlanes),new T.MeshBasicMaterial({
+    map:glowTex,color:'#09090c',transparent:true,opacity:.84,depthWrite:false,toneMapped:false
+  }));
+  scene.add(contact);
   // alone verde sotto la base
-  { const m = new T.Mesh(new T.PlaneGeometry(26, 21), new T.MeshBasicMaterial({ map: glowTex, color: '#0f6b4c', transparent: true, opacity: 0.55, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = -0.75; m.renderOrder = -2; scene.add(m); }
+  { const m = new T.Mesh(new T.PlaneGeometry(26, 21), new T.MeshBasicMaterial({ map: glowTex, color: '#137073', transparent: true, opacity: 0.68, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = -0.75; m.renderOrder = -2; scene.add(m); }
 
+  const STANDBY = [.52,.35,.41,.38];
   const ROOMS = [
     { k: 'cucina', x: -2.95, z: -1.75, w: 4.1, d: 3.4, lamp: V(-2.3, 1.95, -1.35), t: 23.1, heat: 0.95, kind: 'pend' },
     { k: 'soggiorno', x: -1.9, z: 1.78, w: 6.1, d: 3.4, lamp: V(-4.6, 1.62, 0.42), t: 21.4, heat: 0.55, kind: 'shade' },
@@ -158,7 +333,7 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
   const heatCol = (v) => new T.Color('#0f8f96').lerp(new T.Color('#e07a2a'), v);
   const roomTex = tex(256, 256, (g) => { const r = g.createRadialGradient(128, 128, 10, 128, 128, 178); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,.35)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); });
   for (const r of ROOMS) {
-    r.user = null; r.lv = 0;
+    r.user = null; r.lv = STANDBY[ROOMS.indexOf(r)];
     r.light = new T.PointLight('#ffbf7a', 0, 5.2, 1.5); r.light.position.copy(r.lamp); if (r.kind === 'wall') r.light.position.z += 1.3; if (r.kind === 'shade') { r.light.position.y += 0.25; r.light.position.x += r.k === 'camera' ? -0.3 : 0.3; } scene.add(r.light);
     r.mat = new T.MeshStandardMaterial({ color: '#efe3cf', emissive: '#ffb765', emissiveIntensity: 0, roughness: 0.7, side: T.DoubleSide });
     const sh = new T.Mesh(r.kind !== 'shade' ? new T.SphereGeometry(0.17, 24, 16) : new T.CylinderGeometry(0.15, 0.24, 0.3, 28, 1, true), r.mat); sh.position.copy(r.lamp); scene.add(sh);
@@ -176,7 +351,7 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
   /* ---------- mini PC e container ---------- */
   const PCX = 3.0, PCZ = -2.98, TOP = 0.79, PCH = 0.36;
   const front = (w, h, draw) => new T.MeshStandardMaterial({ map: tex(w, h, draw), roughness: 0.5, metalness: 0.2 });
-  const pcMat = new T.MeshStandardMaterial({ color: '#2a3432', roughness: 0.38, metalness: 0.5 });
+  const pcMat = new T.MeshStandardMaterial({ color: '#79949c', roughness: 0.28, metalness: 0.42 });
   const pc = new T.Mesh(new RoundedBoxGeometry(1.6, PCH, 0.78, 4, 0.06), pcMat); pc.position.set(PCX, TOP + PCH / 2 + 0.02, PCZ); pc.castShadow = pc.receiveShadow = true; scene.add(pc);
   const pcFace = new T.Mesh(new T.PlaneGeometry(1.48, 0.28), front(1184, 224, (g, w, h) => {
     g.fillStyle = '#141c1a'; g.beginPath(); g.roundRect(0, 0, w, h, 30); g.fill();
@@ -257,12 +432,20 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
         float cut=1.-smoothstep(on*1.05-.04,on*1.05,u.x);gl_FragColor=vec4(c*(.2+comet*1.7)+vec3(head*1.3),1.)*cut;}`
     });
     const m = new T.Mesh(new T.TubeGeometry(c, 48, o.r || 0.017, 7), mat); m.renderOrder = 3; scene.add(m);
-    flow.push({ m, mat, vis, c });
+    // Scia emissiva dello stesso colore del pacchetto, senza un pass di bloom.
+    const spark = glow(color,.46,a); spark.renderOrder=4;
+    flow.push({ m, mat, vis, c, spark });
     return c;
   }
   const haP = V(HA.x, y1 + 0.1, HA.z + 0.1), mqP = V(MQ.x, y1 + 0.1, MQ.z + 0.1), d2P = V(D2.x, y2 + CH / 2, D2.z);
   const vHA = (s) => win(1.3, 1.65, 1.95, 2.15, s), vMQ = (s) => win(2.2, 2.6, 2.98, 3.12, s);
   ROOMS.forEach((r) => arc(haP, r.lamp, 1.1, '#41bdf5', vHA));
+  // La rete in apertura parte dal mini PC e raggiunge le stanze.
+  for(const [i,r] of ROOMS.entries()){
+    if(r.k==='studio')continue;
+    arc(V(PCX,TOP+PCH,PCZ+.38), r.lamp, 1.45+i*.12,
+        '#4ff5d0', s=>1-ss(.2,.38,s), {r:.024,speed:.23+i*.049});
+  }
   const topics = SENS.map((q) => arc(q.p, mqP, 1.35, '#34d399', vMQ));
   arc(mqP, haP, 0.75, '#e0a04c', (s) => win(2.35, 2.7, 2.98, 3.12, s), { speed: 0.8 });
   arc(mqP, V(0.5, 1.95, -3.05), 0.55, '#34d399', (s) => win(4.1, 4.4, 4.97, 5.1, s), { r: 0.012, speed: 0.6 });
@@ -316,7 +499,8 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
   // t: punto guardato, d: direzione, w/h: quanto spazio deve stare in vista
   const K = [
     { s: 0, t: V(0, 0.3, 0), d: V(0.62, 0.78, 1), w: 16.6, h: 10.4 },
-    { s: 0.42, t: V(3.1, 1.35, -2.9), d: V(0.42, 0.3, 1), w: 3.5, h: 2.3 },
+    { s: 0.22, t: V(0, 0.3, 0), d: V(0.6, 0.79, 1), w: 15.8, h: 10.1 },
+    { s: 0.5, t: V(3.1, 1.35, -2.9), d: V(0.42, 0.3, 1), w: 3.5, h: 2.3 },
     { s: 1.0, t: V(3.1, 1.32, -2.9), d: V(0.16, 0.26, 1), w: 3.3, h: 2.2 },
     { s: 1.5, t: V(0, 0.5, 0), d: V(0.42, 0.82, 1), w: 14.6, h: 9.4 },
     { s: 2.0, t: V(0, 0.5, 0), d: V(0.3, 0.86, 1), w: 14.2, h: 9.2 },
@@ -340,7 +524,7 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
     let i = 0; while (i < K.length - 2 && s > K[i + 1].s) i++;
     const a = K[i], b = K[i + 1], e = ss(a.s, b.s, s);
     P.lerpVectors(a.t, b.t, e); D.lerpVectors(a.d, b.d, e).normalize();
-    const fw = phoneView ? 0.97 : 0.64, fh = phoneView ? 0.56 : 0.92, tn = Math.tan(camera.fov * Math.PI / 360);
+    const fw = phoneView ? 0.99 : 0.655, fh = phoneView ? 0.56 : 0.92, tn = Math.tan(camera.fov * Math.PI / 360);
     const need = (k) => Math.max(k.w * (phoneView && k.w > 9 ? 0.86 : 1) / (2 * tn * camera.aspect * fw), k.h / (2 * tn * fh));
     const dist = Math.exp(mix(Math.log(need(a)), Math.log(need(b)), e));
     D.applyAxisAngle(Y, orbit + tiltX * 0.09);
@@ -350,7 +534,7 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
   function resize() {
     W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return;
     phoneView = W <= 760; camera.aspect = W / H;
-    dpr = Math.min(devicePixelRatio || 1, phoneView ? 1.75 : 2, dprCap); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
+    dpr = Math.min(devicePixelRatio || 1, phoneView ? 1.5 : 1.85, dprCap); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
   }
   let dprCap = 2;
 
@@ -361,12 +545,28 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
   }
   const led = new T.Color(), OK = new T.Color('#34d399'), OFF = new T.Color('#1b3a30'), WARN = new T.Color('#ffb347');
 
+  // A riposo si aggiornano a bassa frequenza solo LED e pacchetti.
+  // Lo scorrimento e gli input riattivano subito il rendering a piena frequenza.
+  let activeUntil=0, pending=0, idleTimer=0, lastShadow=-Infinity;
+  function wake(){
+    if(!running)return;
+    activeUntil=performance.now()+800;
+    clearTimeout(idleTimer);
+    if(!pending)pending=requestAnimationFrame(frame);
+  }
+  function pause(){
+    running=false;clearTimeout(idleTimer);cancelAnimationFrame(pending);pending=0;
+  }
   function frame(now) {
     if (!running) return;
-    requestAnimationFrame(frame);
-    const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; clock += dt;
+    pending=0;
+    const resting=now>activeUntil&&!drag&&Math.abs(goal-s)<.002&&Math.abs(orbit)<.002;
+    if(resting){
+      idleTimer=setTimeout(()=>{if(running&&!pending)pending=requestAnimationFrame(frame)},phoneView?90:60);
+    }else pending=requestAnimationFrame(frame);
+    const raw=(now-last)/1000,dt=Math.min(.12,raw); last=now; clock+=dt;
     // se il dispositivo fatica, meno pixel
-    if (raw < 0.4) slow = raw > 0.03 ? slow + 1 : Math.max(0, slow - 2);
+    if (!resting && raw < 0.4) slow = raw > (phoneView ? 0.045 : 0.03) ? slow + 1 : Math.max(0, slow - 2);
     if (slow > 40 && dprCap > 1) { dprCap = Math.max(1, dpr - 0.35); slow = 0; resize(); }
     readScroll();
     if (Math.abs(goal - s) > 1.6) s = goal; // salto da un menu: niente viaggio attraverso i muri
@@ -378,18 +578,19 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
 
     // luci di stanza
     ROOMS.forEach((r, i) => {
-      const auto = ss(1.34 + i * 0.08, 1.42 + i * 0.08, s);
+      const standby = STANDBY[i];
+      const auto = mix(standby, 1, ss(1.34 + i * 0.08, 1.42 + i * 0.08, s));
       const want = (r.user === null ? auto : r.user) * (1 - twin * 0.93);
       r.lv += (want - r.lv) * (1 - Math.exp(-dt * 9));
       const f = r.lv; r.light.intensity = f * (r.k === 'camera' ? 7 : r.k === 'studio' ? 8 : 12); r.mat.emissiveIntensity = f * 2.2; r.halo.material.opacity = f * 0.55;
       r.floor.material.opacity = twin * (0.8 + 0.1 * Math.sin(clock * 1.6 + i * 1.7));
     });
-    hemi.intensity = mix(0.55, 0.32, twin); moon.intensity = mix(1.5, 0.8, twin);
+    hemi.intensity = mix(1.05, 0.44, twin); moon.intensity = mix(1.7, 0.9, twin);
     lines.material.opacity = twin * 0.6; lines.visible = twin > 0.01;
 
     // mini PC
-    const on = ss(0.3, 0.42, s); pcLed.material.color.lerpColors(OFF, OK, on); pcGlow.material.opacity = on * (0.6 + 0.3 * Math.sin(clock * 3));
-    underLight.intensity = on * Math.max(win(0.2, 0.42, 4.0, 4.3, s), win(5.05, 5.35, 6.95, 7.15, s)) * 1.6;
+    const on = mix(.55,1,ss(0.3, 0.42, s)); pcLed.material.color.lerpColors(OFF, OK, on); pcGlow.material.opacity = on * (0.6 + 0.3 * Math.sin(clock * 3));
+    underLight.intensity = on * Math.max(win(-.3, 0, 4.0, 4.3, s), win(5.05, 5.35, 6.95, 7.15, s)) * 1.6;
 
     // container: calati in posizione, poi aperti a ventaglio per d2ha
     const fanD = win(3.12, 3.46, 3.94, 4.14, s), fan = Math.max(fanD, win(5.06, 5.4, 6.94, 7.14, s));
@@ -417,16 +618,27 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
 
     // schermo
     toast += ((s > 4.45 && s < 5.06 ? 1 : 0) - toast) * (1 - Math.exp(-dt * 6));
-    const k = Math.round(toast * 60) / 60, wake = ss(1.5, 1.62, s);
+    const k = Math.round(toast * 60) / 60, brightness = ss(1.5, 1.62, s);
     if (k !== toastShown) { toastShown = k; drawScreen(k); }
-    screenMat.color.setScalar(mix(0.05, 0.95, wake) * (1 - twin * 0.5)); screenLight.intensity = wake * 1.5;
+    screenMat.color.setScalar(mix(0.7, 0.95, brightness) * (1 - twin * 0.5)); screenLight.intensity = (0.46 + brightness) * 1.1 * (1-twin);
 
     // messaggi e sensori
-    flow.forEach((f) => { const v = f.vis(s); f.m.visible = v > 0.004; f.mat.uniforms.on.value = v; f.mat.uniforms.t.value = clock; });
+    flow.forEach((f) => { const v = f.vis(s); f.m.visible = v > 0.004; f.mat.uniforms.on.value = v; f.mat.uniforms.t.value = clock;
+      const u=f.mat.uniforms;
+      f.spark.visible=f.m.visible;
+      if(f.m.visible){
+        const p=(u.t.value*u.sp.value+u.ph.value)%1;
+        f.c.getPoint(p/1.4,f.spark.position);
+        f.spark.material.opacity=.85*ss(0,.08,p)*(1-ss(.88,1,p))*(1-ss(v-.05,v,p/1.4));
+      }
+    });
     const sens = Math.max(win(2.1, 2.3, 3, 3.1, s), twin);
     SENS.forEach((q, i) => { q.g.material.opacity = sens * (0.5 + 0.5 * Math.sin(clock * 3 + i * 1.6)); q.g.scale.setScalar(0.5 + 0.3 * sens); });
 
-    if (moved) { renderer.shadowMap.needsUpdate = true; moved = false; }
+    if (moved && (!compact || now-lastShadow>90)) {
+      renderer.shadowMap.needsUpdate=true;
+      lastShadow=now; moved=false;
+    }
     renderer.render(scene, camera);
 
     // etichette
@@ -441,9 +653,12 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
     labBox.classList.toggle('twin', s > 7.4);
   }
   let stopped = false;
-  const play = () => { if (running || stopped) return; running = true; last = performance.now(); requestAnimationFrame(frame); };
-  const inView = new IntersectionObserver((e) => { if (e[e.length - 1].isIntersecting && !document.hidden) play(); else running = false; }, { rootMargin: '120px' });
-  const sizes = new ResizeObserver(() => { resize(); });
+  const play = () => { if (running || stopped) return; running = true; last = performance.now(); wake(); };
+  const inView = new IntersectionObserver((e) => { if (e[e.length - 1].isIntersecting && !document.hidden) play(); else pause(); }, { rootMargin: '120px' });
+  const sizes = new ResizeObserver(() => { resize(); wake(); });
+  addEventListener('scroll',wake,{passive:true});
+  canvas.addEventListener('pointermove',wake,{passive:true});
+  canvas.addEventListener('pointerdown',wake,{passive:true});
 
   /* ---------- mani: trascina per girare, tocca una stanza per la luce ---------- */
   let drag = null;
@@ -459,14 +674,14 @@ export function start({ box: labBox, canvas, tagsEl, t: tr, onLost }) {
   const drop = () => { drag = null; };
   addEventListener('pointercancel', drop);
   addEventListener('pointerup', () => { setTimeout(drop); });
-  canvas.addEventListener('click', (e) => { if (drag?.far || !canTap()) return; const r = roomAt(e); if (r) r.user = r.lv > 0.5 ? 0 : 1; });
+  canvas.addEventListener('click', (e) => { if (drag?.far || !canTap()) return; const r = roomAt(e); if (r) r.user = r.lv > 0.12 ? 0 : 1; });
   canvas.addEventListener('webglcontextlost', () => { onLost(); });
 
-  function stop() { running = false; stopped = true; inView.disconnect(); sizes.disconnect(); renderer.dispose(); }
+  function stop() { pause(); removeEventListener('scroll',wake); canvas.removeEventListener('pointermove',wake); canvas.removeEventListener('pointerdown',wake); stopped = true; inView.disconnect(); sizes.disconnect(); renderer.dispose(); }
 
   resize(); readScroll(); s = goal; drawScreen(0);
   inView.observe(labBox); sizes.observe(canvas);
-  document.addEventListener('visibilitychange', () => { const r = labBox.getBoundingClientRect(); if (document.hidden) running = false; else if (r.bottom > 0 && r.top < innerHeight) play(); });
+  document.addEventListener('visibilitychange', () => { const r = labBox.getBoundingClientRect(); if (document.hidden) pause(); else if (r.bottom > 0 && r.top < innerHeight) play(); });
 
   /* ---------- comandi: per la pagina e per il terminale ---------- */
   return {

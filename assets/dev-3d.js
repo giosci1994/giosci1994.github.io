@@ -10,6 +10,9 @@
   const t = key => (window.siteT && window.siteT(key)) || '';
   let api = null, flat = false, step = 0;
 
+  const links = document.querySelectorAll('a[href="#' + section.id + '"]');
+  let proximity = null, requested = false;
+
   function hasWebGL() {
     try {
       const gl = document.createElement('canvas').getContext('webgl2');
@@ -23,6 +26,7 @@
   function useMap() {
     if (flat) return;
     flat = true;
+    cancelWait();
     if (api) api.stop();
     api = null;
     window.casa = null;
@@ -55,14 +59,37 @@
   document.addEventListener('langchange', () => { showHint(); if (api) api.redraw(); });
   reduce.addEventListener('change', () => { if (reduce.matches) useMap(); });
 
-  if (reduce.matches || !hasWebGL()) { flat = true; return; }
+  if (reduce.matches || !('WebGL2RenderingContext' in window)) { flat = true; return; }
   // altezza definitiva da subito: la pagina non salta quando arriva la scena
   section.classList.add('gl-on');
   lab.relayout();
   showHint();
-  const s = document.createElement('script');
-  s.src = 'assets/dev-scene.js';
-  s.onload = start;
-  s.onerror = useMap;
-  document.head.appendChild(s);
+
+  // Riserviamo lo spazio subito, ma scarichiamo la scena solo quando
+  // si avvicina allo schermo o viene richiesta tramite un collegamento.
+  function cancelWait() {
+    proximity?.disconnect();
+    links.forEach(link => link.removeEventListener('click', load));
+    document.getElementById('term')?.removeEventListener('focusin', load);
+  }
+  function load() {
+    if (flat || requested) return;
+    requested = true;
+    cancelWait();
+    if (reduce.matches || !hasWebGL()) { useMap(); return; }
+    const s = document.createElement('script');
+    s.src = 'assets/dev-scene.js';
+    s.onload = start;
+    s.onerror = useMap;
+    document.head.appendChild(s);
+  }
+  if ('IntersectionObserver' in window) {
+    proximity = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) load();
+    }, {rootMargin:'64px 0px'});
+    proximity.observe(section);
+    links.forEach(link => link.addEventListener('click', load));
+    // Anche i comandi del terminale possono pilotare la casa.
+    document.getElementById('term')?.addEventListener('focusin', load);
+  } else load();
 })();

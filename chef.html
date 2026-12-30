@@ -6,37 +6,29 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#f6efe3" />
   <meta name="description"
-    content="Il percorso in cucina di Giovanni La Cascia: fine dining italiano, da Roma a Copenhagen." />
+    content="Giovanni La Cascia cerca lavoro come chef a Copenaghen. Esperienze e piatti. CV in inglese su richiesta." />
   <title>Giovanni La Cascia — Chef</title>
 
   <!-- Open Graph -->
   <meta property="og:title" content="Giovanni La Cascia — Chef" />
-  <meta property="og:description" content="Fine dining italiano: da Roma a Copenhagen." />
+  <meta property="og:description" content="Giovanni La Cascia cerca lavoro come chef a Copenaghen. Esperienze e piatti. CV in inglese su richiesta." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://giosci1994.github.io/chef.html" />
   <meta property="og:image" content="https://giosci1994.github.io/assets/social-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="preload" as="image" href="assets/piatti/01.webp" fetchpriority="high">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
-    rel="stylesheet">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css" />
-  <script>
-    /* Entrata animata solo se il movimento è permesso. Se Motion non arriva, la classe si toglie entro 1,5 s e niente resta nascosto. */
-    (function () {
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) return;
-      var root = document.documentElement;
-      root.classList.add('motion-ready');
-      window.__glcReveal = setTimeout(function () { root.classList.remove('motion-ready'); }, 1500);
-    })();
-  </script>
+
+<link rel="stylesheet" href="edition.css">
+  <link rel="stylesheet" href="assets/cucina.css">
+  <link rel="stylesheet" href="assets/ricettario.css">
+  <link rel="stylesheet" href="finitura.css">
 </head>
 
-<body data-page="chef" class="chef-page">
+<body id="inizio" data-page="chef" class="chef-page">
   <header class="topbar">
     <a class="top-link" href="index.html" data-i18n="nav.home">← Home</a>
     <div class="topbar-right">
@@ -50,26 +42,44 @@
 
   <!-- Hero -->
   <section class="page-hero">
-    <img class="portrait" src="assets/giovanni-chef.webp" alt="Giovanni La Cascia — chef" width="168" height="168" />
-    <span class="side-kicker" data-i18n="chef.kicker">di giorno</span>
+    <div class="art" aria-hidden="true"></div><div class="signature"><img class="portrait" src="assets/giovanni-chef.webp" alt="Giovanni La Cascia — chef" width="168" height="168" />
+    Giovanni La Cascia</div><span class="side-kicker" data-i18n="chef.kicker">di giorno</span>
     <h1 data-i18n="chef.title">Chef</h1>
-    <p class="tagline" data-i18n="chef.tagline">
-      Fine dining italiano, pasta fresca fatta a mano e griglia a carbone.
-      Da Roma a Copenhagen, passando per Firenze e la Sicilia.
-    </p>
+    <p class="tagline" data-i18n="chef.tagline">Cerco lavoro come chef a Copenaghen. Le mie specialità sono la pasta fresca fatta a mano e la griglia a carbone Josper.</p>
+    <div class="links">
+      <a class="action" href="#journey"><span class="it">Il tagliere ↓</span><span class="en">The board ↓</span></a>
+      <!-- Public contact · controllo-dati: ok --><a class="request-cv" href="mailto:giovanni.lacascia@outlook.com?subject=Richiesta%20CV%20%2F%20CV%20request"><span class="it">Richiedi il CV</span><span class="en">Request my CV</span></a>
+      <!-- Public contact · controllo-dati: ok --><a class="secondary" href="mailto:giovanni.lacascia@outlook.com"><span class="it">Contattami</span><span class="en">Contact me</span> ↗</a>
+        </div>
   </section>
 
+  <nav class="route" aria-label="Menu"><div><a href="#inizio" aria-label="Top">↑</a><a href="#esperienze"><span class="it">Esperienze</span><span class="en">Experience</span></a><a href="#journey"><span class="it">Tagliere</span><span class="en">Board</span></a><a href="#ricettario"><span class="it">Ricettario</span><span class="en">Notebook</span></a><a href="#plates-title"><span class="it">I piatti</span><span class="en">Dishes</span></a><a href="#contatti"><span class="it">Contatti</span><span class="en">Contact</span></a></div><i aria-hidden="true"></i></nav>
   <section class="chef-zone">
-    <div class="container section chef-intro">
+    <div class="container section chef-intro" id="esperienze">
       <div class="section-head reveal">
         <span class="chef-kicker" data-i18n="chef.s.kicker">La cucina</span>
-        <h2 id="journey-title" data-i18n="chef.s.title">Dieci anni tra i fornelli</h2>
-        <p data-i18n="chef.s.lead">
-          Laureato in Arti Culinarie all’Accademia Italiana di Cucina di Firenze, ho
-          cucinato in hotel cinque stelle, ristoranti fine dining e resort — dall’Italia
-          al Regno Unito, fino alla Danimarca.
-        </p>
+        <h2 id="journey-title" data-i18n="chef.s.title">Dieci anni in cucina</h2>
+        <p data-i18n="chef.s.lead">Mi sono laureato in Arti Culinarie al Cordon Bleu di Firenze. Ho lavorato in ristoranti di alta cucina, hotel a cinque stelle e resort in Italia, nel Regno Unito e in Danimarca.</p>
       </div>
+      <div class="service-notes">
+        <article><h3><span class="it">In servizio</span><span class="en">During service</span></h3>
+        <p class="it">Fino al 9 giugno 2026 ho lavorato al Circolo di Copenaghen. Ogni giorno preparavo pappardelle, gnudi e gnocchi. Alla griglia Josper cuocevo bistecche, pesce di stagione e verdure.</p>
+        <p class="en">I worked at Circolo in Copenhagen until 9 June 2026. Each day I made pappardelle, gnudi and gnocchi. On the Josper charcoal grill I cooked steaks, seasonal fish and vegetables.</p></article>
+        <article><h3><span class="it">Gestione della cucina</span><span class="en">Kitchen management</span></h3>
+        <p class="it">Al Dal Condor, come Head Chef, gestivo i menù e coordinavo la brigata. Al Circolo mi occupavo della rotazione delle scorte e applicavo le procedure HACCP per la sicurezza alimentare.</p>
+        <p class="en">As Head Chef at Dal Condor I managed menus and the kitchen team. At Circolo I rotated stock to reduce waste and followed HACCP procedures.</p></article>
+      </div>
+      <p class="work-facts"><span class="it">Italiano madrelingua · Inglese B2 · Certificazione HACCP · Patenti AM e B</span><span class="en">Native Italian · English B2 · HACCP certified · Driving licences AM and B</span></p>
+      <details class="quick-cv"><summary><span class="it">Tutte le esperienze con le date</span><span class="en">Full work history and dates</span></summary>
+        <p><span class="months">03/03/2023 – 09/06/2026</span><strong>Circolo</strong><span>Chef de Partie</span></p>
+        <p><span class="months">03/2022 – 10/2022</span><strong>Hotel Le Balze</strong><span>Chef de Partie</span></p>
+        <p><span class="months">04/2021 – 09/2021</span><strong>Mangia’s</strong><span>Chef de Partie</span></p>
+        <p><span class="months">06/2020 – 07/2020</span><strong>Momentum Wellness Bio-Resort</strong><span data-i18n="chef.r6">Cuoco</span></p>
+        <p><span class="months">09/2019 – 01/2020</span><strong>Laghi’s Deli</strong><span>Sous Chef</span></p>
+        <p><span class="months">03/2019 – 07/2019</span><strong>Dal Condor</strong><span>Head Chef</span></p>
+        <p><span class="months">04/2018 – 07/2018</span><strong>Grand Hotel Palace</strong><span data-i18n="chef.r6">Cuoco</span></p>
+        <p><span class="months">07/2016 – 12/2018</span><strong>7 Scogli</strong><span data-i18n="chef.r5b">Cuoco</span></p>
+      </details>
     </div>
 
     <!-- Il tagliere delle comande: grafica definita una volta, mostrata a tessere da assets/chef-board.js -->
@@ -115,80 +125,90 @@
             <article class="ticket">
               <span class="magnet" aria-hidden="true"></span>
               <div class="t-head"><span data-i18n="chef.board.school">Scuola</span><span data-i18n="chef.city.firenze">Firenze</span></div>
-              <span class="t-period">2016 — 2019</span>
+              <span class="t-period" data-months="07/2016 – 09/2019">2016 — 2019</span>
               <h3 class="t-role" data-i18n="chef.edu.role">Laurea in Arti Culinarie</h3>
               <div class="t-place"><span data-i18n="chef.edu.place">Accademia Italiana di Cucina “Cordon Bleu”</span> <span class="t-country">IT</span></div>
               <p class="t-desc" data-i18n="chef.edu.ticket">EQF 6, accreditata EABHES. Masterclass con chef stellati, gastronomia molecolare, lievito madre, pasticceria e cioccolateria.</p>
             </article>
           </div>
-          <div class="stop" style="--tilt:1.8deg; --lift:12px">
-            <article class="ticket">
-              <span class="magnet" aria-hidden="true"></span>
-              <div class="t-head"><span>Nº 01</span><span data-i18n="chef.city.roma">Roma</span></div>
-              <span class="t-period">2018</span>
-              <h3 class="t-role" data-i18n="chef.r6">Cuoco</h3>
-              <div class="t-place">Grand Hotel Palace <span class="t-country">IT</span></div>
-              <p class="t-desc" data-i18n="chef.t6">Capo partita: antipasti e secondi di pesce.</p>
-            </article>
-          </div>
           <div class="stop" style="--tilt:-1.4deg; --lift:-6px">
             <article class="ticket">
               <span class="magnet" aria-hidden="true"></span>
-              <div class="t-head"><span>Nº 02</span><span data-i18n="chef.city.firenze">Firenze</span></div>
-              <span class="t-period">2019</span>
-              <h3 class="t-role" data-i18n="chef.r5b">Capo Partita</h3>
+              <div class="t-head"><span>Nº 01</span><span data-i18n="chef.city.firenze">Firenze</span></div>
+              <span class="t-period" data-months="07/2016 – 12/2018">2016 — 2018</span>
+              <h3 class="t-role" data-i18n="chef.r5b">Cuoco</h3>
               <div class="t-place">7 Scogli <span class="t-country">IT</span></div>
-              <p class="t-desc" data-i18n="chef.t5b">Capo partita in un ristorante di pesce fiorentino.</p>
+              <p class="t-desc" data-i18n="chef.t5b">Capo partita per antipasti e secondi di pesce.</p>
+            </article>
+          </div>
+          <div class="stop" style="--tilt:1.8deg; --lift:12px">
+            <article class="ticket">
+              <span class="magnet" aria-hidden="true"></span>
+              <div class="t-head"><span>Nº 02</span><span data-i18n="chef.city.roma">Roma</span></div>
+              <span class="t-period" data-months="04/2018 – 07/2018">2018</span>
+              <h3 class="t-role" data-i18n="chef.r6">Cuoco</h3>
+              <div class="t-place">Grand Hotel Palace <span class="t-country">IT</span></div>
+              <p class="t-desc" data-i18n="chef.t6">Cuoco nella cucina di un hotel a cinque stelle a Roma.</p>
             </article>
           </div>
           <div class="stop" style="--tilt:2.2deg; --lift:14px">
             <article class="ticket">
               <span class="magnet" aria-hidden="true"></span>
               <div class="t-head"><span>Nº 03</span><span data-i18n="chef.city.firenze">Firenze</span></div>
-              <span class="t-period">2019 — 2020</span>
+              <span class="t-period" data-months="03/2019 – 07/2019">2019</span>
               <h3 class="t-role">Head Chef</h3>
               <div class="t-place">Dal Condor <span class="t-country">IT</span></div>
-              <p class="t-desc" data-i18n="chef.t5">Prime esperienze di responsabilità: gestione cucina, menù e brigata.</p>
+              <p class="t-desc" data-i18n="chef.t5">Gestivo la cucina, preparavo i menù e coordinavo la brigata.</p>
             </article>
           </div>
           <div class="stop" style="--tilt:-2deg; --lift:-12px">
             <article class="ticket">
               <span class="magnet" aria-hidden="true"></span>
               <div class="t-head"><span>Nº 04</span><span>Birmingham</span></div>
-              <span class="t-period">2020</span>
+              <span class="t-period" data-months="09/2019 – 01/2020">2019 — 2020</span>
               <h3 class="t-role">Sous Chef</h3>
               <div class="t-place">Laghi’s Deli <span class="t-country">UK</span></div>
-              <p class="t-desc" data-i18n="chef.t4">Cucina italiana d’esportazione nel Regno Unito.</p>
+              <p class="t-desc" data-i18n="chef.t4">Sous chef in una cucina italiana a Birmingham.</p>
             </article>
           </div>
           <div class="stop" style="--tilt:1.5deg; --lift:10px">
             <article class="ticket">
               <span class="magnet" aria-hidden="true"></span>
-              <div class="t-head"><span>Nº 05</span><span>Favignana</span></div>
-              <span class="t-period">2021</span>
+              <div class="t-head"><span>Nº 05</span><span>Selinunte</span></div>
+              <span class="t-period" data-months="06/2020 – 07/2020">2020</span>
+              <h3 class="t-role" data-i18n="chef.r6">Cuoco</h3>
+              <div class="t-place">Momentum Wellness Bio-Resort <span class="t-country">IT</span></div>
+              <p class="t-desc" data-i18n="chef.momentum">Cuoco al Momentum Wellness Bio-Resort di Selinunte.</p>
+            </article>
+          </div>
+          <div class="stop" style="--tilt:1.5deg; --lift:10px">
+            <article class="ticket">
+              <span class="magnet" aria-hidden="true"></span>
+              <div class="t-head"><span>Nº 06</span><span>Favignana</span></div>
+              <span class="t-period" data-months="04/2021 – 09/2021">2021</span>
               <h3 class="t-role">Chef de Partie</h3>
               <div class="t-place">Mangia’s <span class="t-country">IT</span></div>
-              <p class="t-desc" data-i18n="chef.t3">Capo partita e turnante in resort.</p>
+              <p class="t-desc" data-i18n="chef.t3">Ho lavorato come capo partita e turnante nel resort.</p>
             </article>
           </div>
           <div class="stop" style="--tilt:-1.8deg; --lift:-8px">
             <article class="ticket">
               <span class="magnet" aria-hidden="true"></span>
-              <div class="t-head"><span>Nº 06</span><span>Riva del Garda</span></div>
-              <span class="t-period">2022</span>
+              <div class="t-head"><span>Nº 07</span><span>Riva del Garda</span></div>
+              <span class="t-period" data-months="03/2022 – 10/2022">2022</span>
               <h3 class="t-role">Chef de Partie</h3>
               <div class="t-place">Hotel Le Balze <span class="t-country">IT</span></div>
-              <p class="t-desc" data-i18n="chef.t2">Responsabile della partita dei primi in un resort wellness 4 stelle sul Garda: risotti, pasta fresca e specialità locali ad alto volume.</p>
+              <p class="t-desc" data-i18n="chef.t2">Gestivo i primi per la mezza pensione e il servizio alla carta. Aiutavo anche con antipasti, dolci, buffet e banchetti.</p>
             </article>
           </div>
           <div class="stop" style="--tilt:2deg; --lift:8px">
             <article class="ticket">
               <span class="magnet" aria-hidden="true"></span>
-              <div class="t-head"><span>Nº 07</span><span>Copenhagen</span></div>
-              <span class="t-period">2023 — 2026</span>
+              <div class="t-head"><span>Nº 08</span><span>Copenhagen</span></div>
+              <span class="t-period" data-months="03/03/2023 – 09/06/2026">2023 — 2026</span>
               <h3 class="t-role">Chef de Partie</h3>
               <div class="t-place">Circolo <span class="t-country">DK</span></div>
-              <p class="t-desc" data-i18n="chef.t1">Pasta artigianale prodotta ogni giorno (pappardelle, gnudi, gnocchi), cotture alla griglia a carbone Josper, materie prime da piccoli produttori italiani.</p>
+              <p class="t-desc" data-i18n="chef.t1">Ho lavorato agli antipasti, ai primi e ai secondi. Preparavo pasta fresca toscana e cuocevo carne, pesce e verdure alla griglia Josper.</p>
             </article>
           </div>
             </div>
@@ -206,13 +226,94 @@
       </div>
     </section>
 
+<section id="ricettario" class="container section" aria-labelledby="rc-title">
+  <header><span class="chef-kicker">Firenze · 2016–2019</span>
+  <h2 id="rc-title"><span class="it">Il mio quaderno di cucina</span><span class="en">My kitchen notebook</span></h2></header>
+  <div class="rc-sheets">
+    <article class="rc-leaf">
+      <div class="rc-front">
+        <small>GLC &nbsp; / &nbsp; 01</small>
+        <svg viewBox="0 0 160 110" aria-hidden="true"><path transform="rotate(-14 80 55)" d="M24 50h112v30H24z M20 60H7q-6 5 0 10h13m120-10h13q6 5 0 10h-13M32 55h94M33 75h17M55 75h5"/></svg>
+        <h3><span class="it">Farina e acqua</span><span class="en">Flour and water</span></h3>
+      </div>
+      <div class="rc-back">
+        <small><span class="it">Corsi professionali</span><span class="en">Professional courses</span></small>
+        <dl>
+          <dt><span class="it">Pasta fresca e culurgiones</span><span class="en">Fresh pasta and culurgiones</span></dt><dd>Paola Cattabriga</dd>
+          <dt><span class="it">Lievito madre e panificazione</span><span class="en">Sourdough and bread making</span></dt><dd>Gabriele Cini</dd>
+        </dl>
+        <small><span class="it">Laboratori in Accademia</span><span class="en">Academy workshops</span></small>
+        <p><span class="it">Pasticceria, panificazione e food design.</span><span class="en">Pastry, baking and food design.</span></p>
+      </div>
+    </article>
+    <article class="rc-leaf">
+      <div class="rc-front">
+        <small>GLC &nbsp; / &nbsp; 02</small>
+        <svg viewBox="0 0 160 110" aria-hidden="true"><path transform="rotate(0 80 55)" d="M41 39h78l-8 65H49zM45 51h70M41 43H13q-9 5 0 7h30M119 43h28q9 5 0 7h-29M56 59l4 35M60 28q-8-7 0-13t0-12M81 28q-8-7 0-13t0-12M102 28q-8-7 0-13t0-12"/></svg>
+        <h3><span class="it">Calore e freddo</span><span class="en">Heat and cold</span></h3>
+      </div>
+      <div class="rc-back">
+        <small><span class="it">Corsi professionali</span><span class="en">Professional courses</span></small>
+        <dl>
+          <dt><span class="it">Pizza</span><span class="en">Pizza</span></dt><dd>Paolo Pannacci</dd>
+          <dt><span class="it">Cucina molecolare e modernista · CBT e azoto liquido</span><span class="en">Molecular and modernist cuisine · low-temperature cooking and liquid nitrogen</span></dt><dd>Guido Mori, Massimiliano Catizzone</dd>
+        </dl>
+        <small><span class="it">Laboratori in Accademia</span><span class="en">Academy workshops</span></small>
+        <p><span class="it">Scienza degli alimenti e caseificazione.</span><span class="en">Food science and cheesemaking.</span></p>
+      </div>
+    </article>
+    <article class="rc-leaf">
+      <div class="rc-front">
+        <small>GLC &nbsp; / &nbsp; 03</small>
+        <svg viewBox="0 0 160 110" aria-hidden="true"><path transform="rotate(0 80 55)" d="M10 88h140l-14 8H24zM21 83a59 59 0 0 1 118 0ZM76 24q-13-14 4-14t4 14M34 70q6-23 27-32M33 76v1"/></svg>
+        <h3><span class="it">Dalla cucina alla sala</span><span class="en">Kitchen and dining room</span></h3>
+      </div>
+      <div class="rc-back">
+        <small><span class="it">Corsi professionali</span><span class="en">Professional courses</span></small>
+        <dl>
+          <dt><span class="it">Food marketing e gestione del ristorante</span><span class="en">Food marketing and restaurant management</span></dt><dd>Riccardo Zanni, Maurizio Melani, Lorenzo Stride</dd>
+          <dt><span class="it">Alta cucina e fine dining</span><span class="en">Haute cuisine and fine dining</span></dt><dd>Maria Probst, Igles Corelli, Laura Lovari</dd>
+        </dl>
+        <small><span class="it">Laboratori in Accademia</span><span class="en">Academy workshops</span></small>
+        <p><span class="it">Gestione della cucina, food cost e marketing. Sommellerie e abbinamenti tra vino e formaggio.</span><span class="en">Kitchen management, food cost and marketing. Wine service and pairing wines with cheese.</span></p>
+      </div>
+    </article>
+    <article class="rc-leaf">
+      <div class="rc-front">
+        <small>GLC &nbsp; / &nbsp; 04</small>
+        <svg viewBox="0 0 160 110" aria-hidden="true"><path transform="rotate(0 80 55)" d="M22 51h116q-10 46-58 46T22 51ZM31 61h98M60 95l-6 6h52l-6-6M80 50l42-39q14-7 17 10l-32 29M38 68q8 11 17 14"/></svg>
+        <h3><span class="it">Cucine del mondo</span><span class="en">World cuisines</span></h3>
+      </div>
+      <div class="rc-back">
+        <small><span class="it">Corsi professionali</span><span class="en">Professional courses</span></small>
+        <dl>
+          <dt><span class="it">Cucina messicana</span><span class="en">Mexican cuisine</span></dt><dd>Zahie Téllez</dd>
+          <dt><span class="it">Cioccolateria</span><span class="en">Chocolate making</span></dt><dd>Andrea Bianchini, The Food Factory</dd>
+        </dl>
+        <small><span class="it">Laboratori in Accademia</span><span class="en">Academy workshops</span></small>
+        <p><span class="it">Cucina giapponese, cinese, indiana, libanese e messicana.</span><span class="en">Japanese, Chinese, Indian, Lebanese and Mexican cooking.</span></p>
+      </div>
+    </article>
+  </div>
+  <div class="rc-nav" hidden>
+    <button type="button">← <span class="it">Indietro</span><span class="en">Previous</span></button>
+    <output aria-live="polite"></output>
+    <button type="button"><span class="it">Avanti</span><span class="en">Next</span> →</button>
+  </div>
+</section>
+
     <div class="container section chef-plates" id="piatti">
       <div class="section-head reveal">
         <span class="chef-kicker" data-i18n="chef.plates.kicker">Dal pass</span>
         <h2 id="plates-title" data-i18n="chef.plates.title">I piatti</h2>
-        <p data-i18n="chef.plates.lead">Una selezione dei piatti che ho cucinato negli anni, dalla scuola alle brigate. Tocca una foto per vederla intera.</p>
+        <p data-i18n="chef.plates.lead">Dalla scuola di cucina al servizio al ristorante, ho raccolto qui 18 dei miei piatti. Seleziona una foto per ingrandirla.</p>
       </div>
 
+      <nav class="kitchen-nav" aria-label="Portfolio">
+        <a href="#plates"><span class="it">18 piatti</span><span class="en">18 dishes</span> ↓</a>
+        <a href="#preparazioni"><span class="it">3 preparazioni</span><span class="en">3 prep videos</span> ↓</a>
+        <a href="#contatti"><span class="it">Contatti</span><span class="en">Contact</span> ↓</a>
+      </nav>
       <ul class="plates reveal" id="plates" aria-labelledby="plates-title">
         <li class="plate big"><a class="plate-link" href="assets/piatti/01.webp"><img src="assets/piatti/01-540.webp" srcset="assets/piatti/01-540.webp 540w, assets/piatti/01.webp 1080w" sizes="(max-width: 640px) 92vw, (max-width: 900px) 62vw, 528px" width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="chef.plate.alt" alt="Un piatto di Giovanni La Cascia"></a></li>
         <li class="plate"><a class="plate-link" href="assets/piatti/02.webp"><img src="assets/piatti/02-540.webp" srcset="assets/piatti/02-540.webp 540w, assets/piatti/02.webp 1080w" sizes="(max-width: 640px) 46vw, (max-width: 900px) 31vw, 264px" width="1080" height="810" loading="lazy" decoding="async" data-i18n-alt="chef.plate.alt" alt="Un piatto di Giovanni La Cascia"></a></li>
@@ -234,10 +335,10 @@
         <li class="plate"><a class="plate-link" href="assets/piatti/18.webp"><img src="assets/piatti/18-540.webp" srcset="assets/piatti/18-540.webp 540w, assets/piatti/18.webp 1080w" sizes="(max-width: 640px) 46vw, (max-width: 900px) 31vw, 264px" width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="chef.plate.alt" alt="Un piatto di Giovanni La Cascia"></a></li>
       </ul>
 
-      <div class="behind reveal">
+      <div class="behind reveal" id="preparazioni">
         <div class="behind-head">
           <h3 data-i18n="chef.behind.title">Dietro le quinte</h3>
-          <p data-i18n="chef.behind.lead">La parte che in sala non si vede: macelleria e preparazioni.</p>
+          <p data-i18n="chef.behind.lead">Tre video di preparazione, dal taglio della carne alla sfilettatura del pesce.</p>
         </div>
         <div class="clips">
           <figure class="clip wide">
@@ -248,7 +349,7 @@
               </video>
               <button class="clip-toggle" type="button" aria-label="Riproduci"></button>
             </div>
-            <figcaption id="clip1-cap" data-i18n="chef.v1">Sezionatura di mezzo maiale</figcaption>
+            <figcaption id="clip1-cap" data-i18n="chef.v1">Sezionare una mezzena di maiale</figcaption>
           </figure>
           <figure class="clip square">
             <div class="clip-frame">
@@ -281,10 +382,13 @@
       <button class="lb-btn lb-close" type="button" aria-label="Chiudi" data-i18n-label="chef.lb.close"></button>
       <button class="lb-btn lb-prev" type="button" aria-label="Foto precedente" data-i18n-label="chef.lb.prev"></button>
       <button class="lb-btn lb-next" type="button" aria-label="Foto successiva" data-i18n-label="chef.lb.next"></button>
+      <div class="dish-note" aria-live="polite">
+        <strong></strong><span></span>
+      </div>
       <span class="lb-count" aria-live="polite"></span>
     </dialog>
 
-    <div class="container section chef-more">
+    <div class="container section chef-more" id="contatti">
       <div class="chef-more-grid">
         <div class="chef-card reveal">
           <h3 data-i18n="chef.spec.title">Specialità</h3>
@@ -300,9 +404,10 @@
 
         <div class="chef-card chef-contact reveal">
           <h3 data-i18n="chef.contact.title">Contatti</h3>
-          <p data-i18n="chef.contact.text">Cerchi un cuoco per la tua brigata, un evento o una collaborazione? Scrivimi.</p>
+          <p data-i18n="chef.contact.text">Cerchi uno chef per la tua brigata? Scrivimi per parlare della posizione e del servizio.</p>
           <div class="chef-contact-links">
-            <a class="chef-cta" href="mailto:giovanni.lacascia@outlook.com">giovanni.lacascia@outlook.com</a>
+            <!-- Public contact · controllo-dati: ok --><a class="chef-link" href="mailto:giovanni.lacascia@outlook.com?subject=Richiesta%20CV%20%2F%20CV%20request"><span class="it">Richiedi il CV</span><span class="en">Request my CV</span></a>
+            <!-- Public contact · controllo-dati: ok --><a class="chef-cta" href="mailto:giovanni.lacascia@outlook.com">giovanni.lacascia@outlook.com</a>
             <a class="chef-link" href="https://www.linkedin.com/in/giovannilacascia/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
             <a class="chef-link" href="https://www.instagram.com/giovannilacascia/" target="_blank" rel="noreferrer"><span data-i18n="chef.ig">I piatti su Instagram</span> ↗</a>
           </div>
@@ -317,7 +422,7 @@
         <a class="social" href="https://github.com/giosci1994" target="_blank" rel="noreferrer" aria-label="GitHub">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path
-              d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              d="M12 .5C5.65 .5 .5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35 .96 .1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.23 2.76.12 3.05 .74 .81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
           </svg>
         </a>
         <a class="social" href="https://www.linkedin.com/in/giovannilacascia/" target="_blank" rel="noreferrer"
@@ -334,7 +439,7 @@
               d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z" />
           </svg>
         </a>
-        <a class="social" href="mailto:giovanni.lacascia@outlook.com" aria-label="Email">
+        <!-- Public contact · controllo-dati: ok --><a class="social" href="mailto:giovanni.lacascia@outlook.com" aria-label="Email">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path fill-rule="evenodd"
               d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm.8 2v.3l8.2 5.6 8.2-5.6V7H3.8Zm16.4 2.7-7.6 5.2a1 1 0 0 1-1.2 0L3.8 9.7V17h16.4V9.7Z" />
@@ -351,11 +456,11 @@
   <script src="assets/chef-board.js"></script>
   <script src="assets/chef-3d.js"></script>
   <script src="assets/chef-plates.js"></script>
-  <!-- Animazioni facoltative (motion.dev): la pagina funziona uguale senza -->
-  <script src="https://cdn.jsdelivr.net/npm/motion@14.10.1/dist/motion.js"
-    integrity="sha384-lnXs/o2QVHbH7aNA9JGkcMdW38AWVgMHWWrPU/fGgHi+eRj2j0a8va/1nlijpjHX" crossorigin="anonymous"
-    onerror="document.documentElement.classList.remove('motion-ready')"></script>
-  <script src="assets/reveal.js"></script>
+  <script src="assets/cucina.js"></script>
+  <script src="assets/ricettario.js"></script>
+
+<script src="edition.js"></script>
+<script src="finitura.js"></script>
 </body>
 
 </html>
