@@ -3,6 +3,36 @@
   "topic": "showcase",
   "projects": [
     {
+      "name": "widget-spotify",
+      "title": "Widget Spotify",
+      "description": "🎵 Spotify remote in the Windows system tray — now playing, controls & device switch (Echo/PC/phone). Electron + Spotify Web API.",
+      "url": "https://giosci1994.github.io/widget-spotify/",
+      "repo": "https://github.com/giosci1994/widget-spotify",
+      "image": "https://repository-images.githubusercontent.com/1300680096/78bd917e-7913-4a02-ba67-e72ea147ba10",
+      "language": "JavaScript",
+      "license": "GPL-3.0",
+      "categories": [
+        "Windows"
+      ],
+      "topics": [
+        "desktop-app",
+        "electron",
+        "electron-app",
+        "music",
+        "now-playing",
+        "oauth-pkce",
+        "spotify",
+        "spotify-connect",
+        "spotify-web-api",
+        "system-tray",
+        "taskbar",
+        "tray-app",
+        "widget",
+        "windows"
+      ],
+      "pushed_at": "2027-01-01T13:39:49Z"
+    },
+    {
       "name": "kitchen-app",
       "title": "Kitchen App",
       "description": "Modern Kitchen & Restaurant Management Platform (PWA, Inventory, Recipes, Prep-Lists & Docker ready)",
@@ -29,7 +59,7 @@
         "recipes",
         "restaurant"
       ],
-      "pushed_at": "2027-01-01T09:05:20Z"
+      "pushed_at": "2027-01-01T13:04:54Z"
     },
     {
       "name": "feature-overrides-registry",
@@ -139,36 +169,6 @@
         "udp"
       ],
       "pushed_at": "2026-12-29T00:35:11Z"
-    },
-    {
-      "name": "widget-spotify",
-      "title": "Widget Spotify",
-      "description": "🎵 Spotify remote in the Windows system tray — now playing, controls & device switch (Echo/PC/phone). Electron + Spotify Web API.",
-      "url": "https://giosci1994.github.io/widget-spotify/",
-      "repo": "https://github.com/giosci1994/widget-spotify",
-      "image": "https://repository-images.githubusercontent.com/1300680096/78bd917e-7913-4a02-ba67-e72ea147ba10",
-      "language": "JavaScript",
-      "license": "GPL-3.0",
-      "categories": [
-        "Windows"
-      ],
-      "topics": [
-        "desktop-app",
-        "electron",
-        "electron-app",
-        "music",
-        "now-playing",
-        "oauth-pkce",
-        "spotify",
-        "spotify-connect",
-        "spotify-web-api",
-        "system-tray",
-        "taskbar",
-        "tray-app",
-        "widget",
-        "windows"
-      ],
-      "pushed_at": "2026-12-29T00:08:16Z"
     },
     {
       "name": "rejuvenation-ita-patch",
